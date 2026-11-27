@@ -1,16 +1,23 @@
-# React + Vite
+# Flankhub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interactive world map app (React + Vite). Data and admin auth use Firebase (Firestore + Authentication).
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Create `.env.local` with your Firebase `VITE_*` variables (see `src/firebase.js`).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Deploy on Vercel
 
-## Expanding the ESLint configuration
+1. Import [tehseenullah92/flankhub](https://github.com/tehseenullah92/flankhub) in the Vercel dashboard.
+2. Framework preset: **Vite** (or use the repo’s `vercel.json`).
+3. Add the same `VITE_FIREBASE_*` environment variables for **Production** (and Preview if needed), then redeploy.
+4. In Firebase Console → Authentication → Authorized domains, add your Vercel domain (e.g. `flankhub.vercel.app` and `flankhub.com`).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Deploy on Kinsta
+
+Use a **Static Site**: build command `npm run build`, output `dist`, and the same `VITE_FIREBASE_*` build env vars.
