@@ -18,6 +18,3 @@ Create `.env.local` with your Firebase `VITE_*` variables (see `src/firebase.js`
 3. Add the same `VITE_FIREBASE_*` environment variables for **Production** (and Preview if needed), then redeploy.
 4. In Firebase Console → Authentication → Authorized domains, add your Vercel domain (e.g. `flankhub.vercel.app` and `flankhub.com`).
 
-## Deploy on Kinsta
-
-Use a **Static Site**: build command `npm run build`, output `dist`, and the same `VITE_FIREBASE_*` build env vars.
