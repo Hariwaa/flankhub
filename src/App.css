@@ -3540,3 +3540,311 @@ body,
     padding: 10px 11px;
   }
 }
+
+/* Phone and narrow-tablet layout: keep the map full-bleed and controls in view. */
+@media (min-width: 701px) and (max-width: 900px) {
+  .topbar {
+    padding-inline: 3%;
+    gap: 12px;
+  }
+
+  .header-right {
+    gap: 12px;
+  }
+
+  .live-indicator,
+  .admin-header-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  html,
+  body,
+  #root,
+  .app {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .app {
+    grid-template-rows: 76px minmax(0, 1fr) 56px;
+  }
+
+  .topbar {
+    height: 76px;
+    min-height: 76px;
+    min-width: 0;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .brand {
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 9px;
+  }
+
+  .brand-icon {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 48px;
+  }
+
+  .brand > div:last-child {
+    min-width: 0;
+  }
+
+  .brand h1 {
+    font-size: clamp(16px, 4.4vw, 20px);
+    letter-spacing: 2.2px;
+    white-space: nowrap;
+  }
+
+  .brand p {
+    max-width: 175px;
+    font-size: 7px;
+    line-height: 1.45;
+    letter-spacing: 1.5px;
+  }
+
+  .header-right {
+    flex: 0 0 auto;
+    min-width: 0;
+    gap: 7px;
+  }
+
+  .live-indicator,
+  .admin-header-btn {
+    display: none;
+  }
+
+  .map-mode-toggle {
+    gap: 1px;
+    padding: 3px;
+  }
+
+  .map-mode-toggle button {
+    gap: 4px;
+    padding: 8px 9px;
+    font-size: 9px;
+    letter-spacing: 0.8px;
+  }
+
+  .map-mode-toggle button svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .sound-button {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .main-content {
+    min-width: 0;
+  }
+
+  .app:not(.discovery-mode) .wheel-container {
+    left: 50% !important;
+    top: 53% !important;
+    width: min(340px, calc(100vw - 28px)) !important;
+    transform: translate(-50%, -50%) scale(.78) !important;
+  }
+
+  .app.discovery-mode .wheel-container {
+    left: 52px !important;
+    top: 52px !important;
+    width: 270px !important;
+    transform: translate(-50%, -50%) scale(.29) !important;
+  }
+
+  .app.discovery-mode .wheel-container:hover {
+    transform: translate(-50%, -50%) scale(.31) !important;
+  }
+
+  .destination-panel {
+    top: auto !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    left: 8px !important;
+    width: auto !important;
+    max-width: none !important;
+    height: min(48dvh, 390px);
+    max-height: calc(100% - 16px);
+    border-radius: 14px;
+    animation-name: mobileDestinationSheetEnter;
+  }
+
+  .destination-panel-content {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .destination-panel-textonly .destination-panel-header {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .destination-panel-badges {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .destination-editorial-badge {
+    max-width: 42vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .destination-panel-textonly .destination-panel-top-actions {
+    flex: 0 0 auto;
+    gap: 4px;
+  }
+
+  .destination-panel-textonly .dest-action-pill {
+    min-width: 30px;
+    min-height: 30px;
+    justify-content: center;
+    padding: 6px;
+  }
+
+  .destination-panel-textonly .destination-close {
+    flex: 0 0 30px;
+  }
+
+  .bottom-bar {
+    height: 56px;
+    min-height: 56px;
+    min-width: 0;
+    justify-content: space-evenly;
+    gap: 8px;
+    padding: 6px max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+  }
+
+  .bottom-bar .footer-item {
+    flex: 0 1 auto;
+    min-width: 0;
+    justify-content: center;
+    gap: 6px;
+    font-size: 8px;
+    letter-spacing: .7px;
+    white-space: nowrap;
+  }
+
+  .bottom-bar .footer-item:first-child {
+    display: none;
+  }
+
+  .bottom-bar .footer-item svg {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+  }
+
+  .bottom-bar .history-area {
+    display: none;
+  }
+
+  .map-minimized-hud {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    min-width: 0;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .minimized-pill-info {
+    min-width: 0;
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .minimized-name,
+  .minimized-country {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .minimized-actions {
+    flex: 0 0 auto;
+    gap: 5px;
+  }
+
+  .minimized-btn {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+
+  .toast-notice {
+    bottom: calc(64px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px);
+    padding: 9px 14px;
+    text-align: center;
+  }
+}
+
+@keyframes mobileDestinationSheetEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 380px) {
+  .topbar {
+    padding-inline: 8px;
+    gap: 5px;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .brand-icon {
+    flex-basis: 36px;
+    width: 36px;
+    height: 42px;
+  }
+
+  .brand p {
+    max-width: 130px;
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+
+  .header-right {
+    gap: 4px;
+  }
+
+  .map-mode-toggle button {
+    padding-inline: 6px;
+  }
+
+  .sound-button {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .bottom-bar .footer-item {
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destination-panel {
+    animation-duration: .01ms !important;
+  }
+}
