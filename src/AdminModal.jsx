@@ -4,7 +4,6 @@ import {
   Search,
   Edit2,
   Save,
-  RotateCcw,
   ExternalLink,
   CloudUpload,
   Download,
@@ -18,7 +17,6 @@ import {
 } from "lucide-react";
 import {
   saveDestination,
-  resetLocalDestinations,
   seedAllDestinationsToCloud,
   subscribeToAuth,
   signInAdmin,
@@ -26,7 +24,6 @@ import {
   checkIsAdmin,
   isConfigured,
 } from "./firebase";
-import defaultDestinations from "./data/destinations";
 import "./AdminModal.css";
 
 const ACCENT_PRESETS = [
@@ -233,15 +230,11 @@ export default function AdminModal({
     }
   };
 
-  const hasCloudAccess = !isConfigured || (Boolean(authUser) && isAdminAuthorized);
-
-  const handleResetDefaults = () => {
-    if (window.confirm("Are you sure you want to reset all destinations back to the original client list?")) {
-      const defaults = resetLocalDestinations(defaultDestinations);
-      onUpdateDestinations(defaults);
-      showToast("Reset all destinations to defaults!");
-    }
-  };
+  // Keep local-only editing available during development, but never expose the
+  // admin workspace in a production build that cannot verify Firebase Auth.
+  const hasCloudAccess = isConfigured
+    ? Boolean(authUser) && isAdminAuthorized
+    : import.meta.env.DEV;
 
   const handleExportJSON = () => {
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(destinations, null, 2));
@@ -307,15 +300,6 @@ export default function AdminModal({
                   <CloudUpload size={14} />
                   {isSeeding ? "SYNCING..." : "SYNC TO FIREBASE"}
                 </button>
-                <button
-                  type="button"
-                  className="admin-btn danger"
-                  onClick={handleResetDefaults}
-                  title="Reset to original 100 destinations"
-                >
-                  <RotateCcw size={14} />
-                  RESET ALL
-                </button>
                 {isConfigured && authUser && (
                   <button
                     type="button"
@@ -343,6 +327,20 @@ export default function AdminModal({
               </div>
               <h3>VERIFYING ADMIN SESSION</h3>
               <p>Checking Firebase authentication and administrator permissions...</p>
+            </div>
+          </div>
+        ) : !isConfigured && import.meta.env.PROD ? (
+          <div className="admin-auth-gate">
+            <div className="admin-auth-card warning">
+              <div className="admin-auth-icon">
+                <AlertCircle size={22} />
+              </div>
+              <h3>ADMIN SIGN-IN UNAVAILABLE</h3>
+              <p>
+                Firebase is not configured for this production deployment, so administrator access
+                is disabled. Add the Firebase VITE_* environment variables to the hosting project
+                and create a new production deployment.
+              </p>
             </div>
           </div>
         ) : isConfigured && !authUser ? (

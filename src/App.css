@@ -3589,7 +3589,9 @@ body,
   .brand-icon {
     flex: 0 0 42px;
     width: 42px;
-    height: 48px;
+    height: 42px;
+    aspect-ratio: 1;
+    border-radius: 50%;
   }
 
   .brand > div:last-child {
@@ -3651,7 +3653,7 @@ body,
     left: 50% !important;
     top: 53% !important;
     width: min(340px, calc(100vw - 28px)) !important;
-    transform: translate(-50%, -50%) scale(.78) !important;
+    transform: translate(-50%, -50%) scale(.62) !important;
   }
 
   .app.discovery-mode .wheel-container {
@@ -3815,7 +3817,9 @@ body,
   .brand-icon {
     flex-basis: 36px;
     width: 36px;
-    height: 42px;
+    height: 36px;
+    aspect-ratio: 1;
+    border-radius: 50%;
   }
 
   .brand p {
