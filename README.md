@@ -12,7 +12,7 @@ npm run dev
 
 Create `.env.local` with your Firebase `VITE_*` variables (see `src/firebase.js`).
 
-## Deploy on Vercel
+## Deploy on Vercel!
 
 1. Import [tehseenullah92/flankhub](https://github.com/tehseenullah92/flankhub) in the Vercel dashboard.
 2. Framework preset: **Vite** (or use the repo’s `vercel.json`).
