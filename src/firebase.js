@@ -50,6 +50,26 @@ try {
 
 const LOCAL_STORAGE_KEY = "worldspin_custom_destinations";
 
+// Upgrade the previously published Chicago Loop entry for #90 when an older
+// Firestore or LocalStorage copy is loaded. The Admin Sync button can then
+// publish this corrected list back to Firestore.
+function migrateLegacyDestinations(destinations, fallbackData) {
+  const current = destinations.find((item) => Number(item.number) === 90);
+  const latest = fallbackData.find((item) => Number(item.number) === 90);
+
+  if (
+    !current ||
+    !latest ||
+    (current.name !== "Chicago Loop" && current.city !== "Chicago")
+  ) {
+    return destinations;
+  }
+
+  return destinations.map((item) =>
+    Number(item.number) === 90 ? { ...item, ...latest } : item
+  );
+}
+
 /**
  * Subscribe to Firebase Auth state changes
  */
@@ -105,7 +125,10 @@ export async function loadDestinations(fallbackData) {
     try {
       const snap = await getDocs(collection(db, "destinations"));
       if (!snap.empty) {
-        const cloudData = snap.docs.map((d) => d.data());
+        const cloudData = migrateLegacyDestinations(
+          snap.docs.map((d) => d.data()),
+          fallbackData
+        );
         cloudData.sort((a, b) => (a.number || 0) - (b.number || 0));
         return cloudData;
       }
@@ -120,7 +143,7 @@ export async function loadDestinations(fallbackData) {
     if (saved) {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
+        return migrateLegacyDestinations(parsed, fallbackData);
       }
     }
   } catch {

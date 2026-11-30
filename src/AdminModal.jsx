@@ -103,23 +103,12 @@ export default function AdminModal({
     setEditingItem(item);
     setFormData({
       ...item,
-      lat: String(item.lat),
-      lon: String(item.lon),
-      zoom: String(item.zoom || 12.2),
-      pitch: String(item.pitch || 54),
-      bearing: String(item.bearing || 25),
       story: item.story || "",
       badge: item.badge || "GLOBAL LANDMARK",
       accent: item.accent || "#10b981",
       eatTitle: recs.eat?.title || "",
       eatNote: recs.eat?.note || "",
       eatUrl: recs.eat?.url || "",
-      stayTitle: recs.stay?.title || "",
-      stayNote: recs.stay?.note || "",
-      stayUrl: recs.stay?.url || "",
-      visitTitle: recs.visit?.title || "",
-      visitNote: recs.visit?.note || "",
-      visitUrl: recs.visit?.url || "",
     });
   };
 
@@ -132,19 +121,6 @@ export default function AdminModal({
     e.preventDefault();
     if (!formData) return;
 
-    const latNum = parseFloat(formData.lat);
-    const lonNum = parseFloat(formData.lon);
-
-    if (isNaN(latNum) || Math.abs(latNum) > 90) {
-      showToast("Latitude must be a valid number between -90 and 90", "error");
-      return;
-    }
-
-    if (isNaN(lonNum) || Math.abs(lonNum) > 180) {
-      showToast("Longitude must be a valid number between -180 and 180", "error");
-      return;
-    }
-
     const baseItem = { ...editingItem };
     delete baseItem.image;
 
@@ -154,29 +130,15 @@ export default function AdminModal({
       city: formData.city.trim(),
       country: formData.country.trim(),
       type: formData.type || "city",
-      lat: latNum,
-      lon: lonNum,
-      zoom: parseFloat(formData.zoom) || 12.2,
-      pitch: parseFloat(formData.pitch) || 54,
-      bearing: parseFloat(formData.bearing) || 25,
       story: formData.story.trim(),
       badge: formData.badge.trim(),
       accent: formData.accent || "#10b981",
       recommendations: {
+        ...(baseItem.recommendations || {}),
         eat: {
           title: formData.eatTitle.trim(),
           note: formData.eatNote.trim(),
           url: formData.eatUrl.trim(),
-        },
-        stay: {
-          title: formData.stayTitle.trim(),
-          note: formData.stayNote.trim(),
-          url: formData.stayUrl.trim(),
-        },
-        visit: {
-          title: formData.visitTitle.trim(),
-          note: formData.visitNote.trim(),
-          url: formData.visitUrl.trim(),
         },
       },
     };
@@ -451,8 +413,6 @@ export default function AdminModal({
                   <th style={{ width: "65px" }}>#</th>
                   <th>DESTINATION</th>
                   <th>LOCATION</th>
-                  <th>COORDINATES</th>
-                  <th>PERSPECTIVE</th>
                   <th style={{ textAlign: "right" }}>ACTIONS</th>
                 </tr>
               </thead>
@@ -474,17 +434,6 @@ export default function AdminModal({
                       <div className="dest-location-cell">
                         <span>{item.city}</span>
                         <small>{item.country}</small>
-                      </div>
-                    </td>
-                    <td>
-                      <div className="dest-coords-cell">
-                        <code>{Number(item.lat).toFixed(4)}°, {Number(item.lon).toFixed(4)}°</code>
-                      </div>
-                    </td>
-                    <td>
-                      <div className="dest-zoom-cell">
-                        <span>Zoom {item.zoom || 12}</span>
-                        <small>Pitch {item.pitch || 54}°</small>
                       </div>
                     </td>
                     <td style={{ textAlign: "right" }}>
@@ -568,56 +517,6 @@ export default function AdminModal({
                   </div>
                 </div>
 
-                <div className="form-row">
-                  <div className="form-group">
-                    <label>Latitude (-90 to 90)</label>
-                    <input
-                      type="text"
-                      name="lat"
-                      value={formData.lat}
-                      onChange={handleFormChange}
-                      required
-                    />
-                  </div>
-                  <div className="form-group">
-                    <label>Longitude (-180 to 180)</label>
-                    <input
-                      type="text"
-                      name="lon"
-                      value={formData.lon}
-                      onChange={handleFormChange}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="form-row">
-                  <div className="form-group">
-                    <label>3D Zoom Level</label>
-                    <input
-                      type="number"
-                      step="0.1"
-                      min="1"
-                      max="20"
-                      name="zoom"
-                      value={formData.zoom}
-                      onChange={handleFormChange}
-                    />
-                  </div>
-                  <div className="form-group">
-                    <label>3D Pitch Angle (°)</label>
-                    <input
-                      type="number"
-                      step="1"
-                      min="0"
-                      max="85"
-                      name="pitch"
-                      value={formData.pitch}
-                      onChange={handleFormChange}
-                    />
-                  </div>
-                </div>
-
                 <div className="form-group">
                   <label>Curated Story / Description</label>
                   <textarea
@@ -631,46 +530,40 @@ export default function AdminModal({
                 </div>
 
                 <div className="drawer-section-box">
-                  <div className="drawer-section-title">CURATED FIELD GUIDE &amp; AFFILIATE LINKS</div>
-                  {[
-                    { key: "eat", heading: "Where to Eat", titleName: "eatTitle", noteName: "eatNote", urlName: "eatUrl" },
-                    { key: "stay", heading: "Where to Stay", titleName: "stayTitle", noteName: "stayNote", urlName: "stayUrl" },
-                    { key: "visit", heading: "Must Visit", titleName: "visitTitle", noteName: "visitNote", urlName: "visitUrl" },
-                  ].map((sec) => (
-                    <div key={sec.key} className="drawer-rec-group">
-                      <div className="drawer-rec-heading">{sec.heading}</div>
-                      <div className="form-group">
-                        <label>Spot / Venue Name</label>
-                        <input
-                          type="text"
-                          name={sec.titleName}
-                          value={formData[sec.titleName]}
-                          onChange={handleFormChange}
-                          placeholder={`Recommended ${sec.heading.toLowerCase()}...`}
-                        />
-                      </div>
-                      <div className="form-group">
-                        <label>Short Note</label>
-                        <input
-                          type="text"
-                          name={sec.noteName}
-                          value={formData[sec.noteName]}
-                          onChange={handleFormChange}
-                          placeholder="1-line insider description..."
-                        />
-                      </div>
-                      <div className="form-group">
-                        <label>Affiliate / Booking Link</label>
-                        <input
-                          type="url"
-                          name={sec.urlName}
-                          value={formData[sec.urlName]}
-                          onChange={handleFormChange}
-                          placeholder="https://..."
-                        />
-                      </div>
+                  <div className="drawer-section-title">READ MORE CONTENT</div>
+                  <div className="drawer-rec-group">
+                    <div className="drawer-rec-heading">Read more..</div>
+                    <div className="form-group">
+                      <label>Article / Recommendation Title</label>
+                      <input
+                        type="text"
+                        name="eatTitle"
+                        value={formData.eatTitle}
+                        onChange={handleFormChange}
+                        placeholder="Add a read more title..."
+                      />
                     </div>
-                  ))}
+                    <div className="form-group">
+                      <label>Short Description</label>
+                      <input
+                        type="text"
+                        name="eatNote"
+                        value={formData.eatNote}
+                        onChange={handleFormChange}
+                        placeholder="Add a short description..."
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Read More Link</label>
+                      <input
+                        type="url"
+                        name="eatUrl"
+                        value={formData.eatUrl}
+                        onChange={handleFormChange}
+                        placeholder="https://..."
+                      />
+                    </div>
+                  </div>
                 </div>
 
                 <div className="form-group">

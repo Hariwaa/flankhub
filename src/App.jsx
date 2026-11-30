@@ -16,9 +16,6 @@ import {
   Minimize2,
   Check,
   Sliders,
-  Utensils,
-  BedDouble,
-  Compass,
   ArrowUpRight,
 } from "lucide-react";
 import {
@@ -106,17 +103,6 @@ function getDestinationSubtitle(destination) {
     default:
       return destination?.country ? `${destination.city ? destination.city + ", " : ""}${destination.country}` : "";
   }
-}
-
-function getCoordinate(destination, key) {
-  if (key === "lat") {
-    return Number(
-      destination?.lat ?? destination?.coordinates?.latitude ?? destination?.coordinates?.lat
-    );
-  }
-  return Number(
-    destination?.lon ?? destination?.coordinates?.longitude ?? destination?.coordinates?.lon
-  );
 }
 
 function getDestinationTime(destination) {
@@ -329,8 +315,7 @@ function App() {
     }
   };
 
-  const selectedLatitude = result ? getCoordinate(result, "lat") : null;
-  const selectedLongitude = result ? getCoordinate(result, "lon") : null;
+  const readMoreRec = result?.recommendations?.eat;
 
   return (
     <main
@@ -702,73 +687,29 @@ function App() {
                 <div className="destination-section-label">LOCATION STORY</div>
                 <p className="destination-story">{result.story}</p>
 
-                {/* Curated Field Guide: Where to Eat, Stay & Must Visit */}
-                {result.recommendations && (
+                {/* Single curated Read More card */}
+                {(readMoreRec?.title || readMoreRec?.note || readMoreRec?.url) && (
                   <div className="destination-guide">
                     <div className="destination-section-label">CURATED FIELD GUIDE</div>
                     <div className="destination-guide-list">
-                      {[
-                        { key: "eat", label: "WHERE TO EAT", Icon: Utensils },
-                        { key: "stay", label: "WHERE TO STAY", Icon: BedDouble },
-                        { key: "visit", label: "MUST VISIT", Icon: Compass },
-                      ].map(({ key, label, Icon }) => {
-                        const rec = result.recommendations?.[key];
-                        if (!rec?.title && !rec?.note) return null;
-                        return (
-                          <div key={key} className="guide-card">
-                            <div className="guide-card-top">
-                              <span className="guide-category">
-                                <Icon size={12} />
-                                {label}
-                              </span>
-                              {rec.url && (
-                                <a
-                                  href={rec.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer sponsored"
-                                  className="guide-affiliate-link"
-                                >
-                                  <span>EXPLORE</span>
-                                  <ArrowUpRight size={12} />
-                                </a>
-                              )}
-                            </div>
-                            {rec.title && <div className="guide-title">{rec.title}</div>}
-                            {rec.note && <p className="guide-note">{rec.note}</p>}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {/* Key Highlights */}
-                {result.highlights && result.highlights.length > 0 && (
-                  <div className="destination-highlights">
-                    <div className="highlights-title">KEY HIGHLIGHTS:</div>
-                    <div className="highlights-tags">
-                      {result.highlights.map((highlight) => (
-                        <span key={highlight} className="highlight-tag">
-                          {highlight}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {Number.isFinite(selectedLatitude) && Number.isFinite(selectedLongitude) && (
-                  <div className="destination-coordinates">
-                    <div>
-                      <span>LATITUDE</span>
-                      <strong>{selectedLatitude.toFixed(4)}°</strong>
-                    </div>
-                    <div>
-                      <span>LONGITUDE</span>
-                      <strong>{selectedLongitude.toFixed(4)}°</strong>
-                    </div>
-                    <div>
-                      <span>PERSPECTIVE</span>
-                      <strong>3D TERRAIN</strong>
+                      <div className="guide-card">
+                        <div className="guide-card-top">
+                          <span className="guide-category">READ MORE..</span>
+                          {readMoreRec.url && (
+                            <a
+                              href={readMoreRec.url}
+                              target="_blank"
+                              rel="noopener noreferrer sponsored"
+                              className="guide-affiliate-link"
+                            >
+                              <span>EXPLORE</span>
+                              <ArrowUpRight size={12} />
+                            </a>
+                          )}
+                        </div>
+                        {readMoreRec.title && <div className="guide-title">{readMoreRec.title}</div>}
+                        {readMoreRec.note && <p className="guide-note">{readMoreRec.note}</p>}
+                      </div>
                     </div>
                   </div>
                 )}

@@ -3652,43 +3652,43 @@ export const defaultDestinations = [
     }
   },
   {
-    "id": "chicago-loop",
+    "id": "common-grounds-anchorage",
     "number": 90,
-    "name": "Chicago Loop",
-    "city": "Chicago",
+    "name": "Common Grounds Espresso",
+    "city": "Anchorage",
     "country": "United States",
     "type": "city",
-    "lat": 41.88371,
-    "lon": -87.63438,
+    "lat": 61.18138188167922,
+    "lon": -149.8656404014477,
     "zoom": 12.5,
     "pitch": 55,
     "bearing": 44,
-    "timezone": "America/Chicago",
-    "accent": "#38bdf8",
-    "badge": "ARCHITECTURAL TITAN",
-    "temp": "22°C · Clear",
+    "timezone": "America/Anchorage",
+    "accent": "#34d399",
+    "badge": "ANCHORAGE COFFEE STOP",
+    "temp": "Anchorage, Alaska",
     "highlights": [
-      "Historic Center",
-      "Cultural Landmark",
-      "Strategic Nexus",
-      "Global Heritage"
+      "Espresso & Coffee",
+      "Local Anchorage Business",
+      "Alaska",
+      "United States"
     ],
-    "story": "Bounded by elevated 'L' train tracks that rattle overhead like iron percussion, Chicago's Loop is the birthplace of the modern skyscraper. Along the Chicago River's emerald canyons, Louis Sullivan's terracotta arches stand shoulder to shoulder with Mies van der Rohe's black steel.",
+    "story": "Common Grounds Espresso is an Anchorage coffee shop serving espresso, cold brew, smoothies, and other drinks. This destination is pinned in Anchorage, Alaska, near the East Tudor Road location.",
     "recommendations": {
       "eat": {
-        "title": "The Gage & Lou Malnati's",
-        "note": "Hearty Michigan Avenue gastropub fare or butter-crusted Chicago deep-dish pizza.",
-        "url": "https://www.tripadvisor.com/Search?q=The%20Loop%20Chicago%20restaurant"
+        "title": "Common Grounds Espresso",
+        "note": "Espresso drinks, cold brew, smoothies, and other café favorites in Anchorage.",
+        "url": "https://commongroundsespresso.com/"
       },
       "stay": {
-        "title": "Chicago Athletic Association",
-        "note": "1893 Venetian Gothic club turned lively hotel overlooking Millennium Park.",
-        "url": "https://www.booking.com/searchresults.html?ss=Chicago%20Loop"
+        "title": "Stay in Anchorage",
+        "note": "Find lodging in Anchorage, Alaska.",
+        "url": "https://www.booking.com/searchresults.html?ss=Anchorage%2C%20Alaska"
       },
       "visit": {
-        "title": "Chicago Architecture River Cruise & Art Institute",
-        "note": "Drift beneath forty historic bridges to see the world's greatest outdoor architecture museum.",
-        "url": "https://www.viator.com/searchResults/all?text=Chicago%20Architecture%20Cruise"
+        "title": "Explore Anchorage",
+        "note": "Discover museums, trails, and cultural attractions around Anchorage.",
+        "url": "https://www.tripadvisor.com/Attractions-g60880-Activities-Anchorage_Alaska.html"
       }
     }
   },

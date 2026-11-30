@@ -754,7 +754,7 @@
 }
 
 .admin-table {
-  min-width: 940px;
+  min-width: 720px;
 }
 
 .admin-edit-drawer {
@@ -828,7 +828,7 @@
   }
 
   .admin-table {
-    min-width: 900px;
+    min-width: 700px;
   }
 }
 
@@ -945,7 +945,7 @@
   }
 
   .admin-table {
-    min-width: 850px;
+    min-width: 680px;
   }
 
   .admin-table th,
@@ -1077,7 +1077,7 @@
   }
 
   .admin-table {
-    min-width: 820px;
+    min-width: 640px;
   }
 
   .drawer-form {
