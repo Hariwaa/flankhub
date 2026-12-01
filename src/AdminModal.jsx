@@ -26,6 +26,17 @@ import {
 } from "./firebase";
 import "./AdminModal.css";
 
+function isValidAffiliateUrl(value) {
+  if (!value.trim()) return true;
+
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 const ACCENT_PRESETS = [
   "#10b981", // Emerald
   "#06b6d4", // Cyan
@@ -106,6 +117,7 @@ export default function AdminModal({
       story: item.story || "",
       badge: item.badge || "GLOBAL LANDMARK",
       accent: item.accent || "#10b981",
+      affiliateUrl: item.affiliateUrl || "",
       eatTitle: recs.eat?.title || "",
       eatNote: recs.eat?.note || "",
       eatUrl: recs.eat?.url || "",
@@ -120,6 +132,10 @@ export default function AdminModal({
   const handleSave = async (e) => {
     e.preventDefault();
     if (!formData) return;
+    if (!isValidAffiliateUrl(formData.affiliateUrl || "")) {
+      showToast("Enter a valid http or https affiliate link.", "error");
+      return;
+    }
 
     const baseItem = { ...editingItem };
     delete baseItem.image;
@@ -133,6 +149,7 @@ export default function AdminModal({
       story: formData.story.trim(),
       badge: formData.badge.trim(),
       accent: formData.accent || "#10b981",
+      affiliateUrl: formData.affiliateUrl.trim(),
       recommendations: {
         ...(baseItem.recommendations || {}),
         eat: {
@@ -527,6 +544,20 @@ export default function AdminModal({
                     placeholder="Enter engaging travel and historical story..."
                     required
                   />
+                </div>
+
+                <div className="form-group">
+                  <label>Affiliate Explore Link</label>
+                  <input
+                    type="url"
+                    name="affiliateUrl"
+                    value={formData.affiliateUrl}
+                    onChange={handleFormChange}
+                    placeholder="https://your-affiliate-link..."
+                  />
+                  <small className="form-help-text">
+                    The destination card shows an Explore button when this link is set.
+                  </small>
                 </div>
 
                 <div className="drawer-section-box">

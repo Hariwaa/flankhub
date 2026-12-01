@@ -118,6 +118,17 @@ function getDestinationTime(destination) {
   }
 }
 
+function getSafeExternalUrl(value) {
+  if (typeof value !== "string" || !value.trim()) return "";
+
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
 function App() {
   const wheelRef = useRef(null);
   const rotationRef = useRef(0);
@@ -316,6 +327,7 @@ function App() {
   };
 
   const readMoreRec = result?.recommendations?.eat;
+  const affiliateUrl = getSafeExternalUrl(result?.affiliateUrl);
 
   return (
     <main
@@ -686,6 +698,18 @@ function App() {
 
                 <div className="destination-section-label">LOCATION STORY</div>
                 <p className="destination-story">{result.story}</p>
+
+                {affiliateUrl && (
+                  <a
+                    className="destination-explore-button"
+                    href={affiliateUrl}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                  >
+                    <span>EXPLORE</span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                )}
 
                 {/* Single curated Read More card */}
                 {(readMoreRec?.title || readMoreRec?.note || readMoreRec?.url) && (

@@ -24,6 +24,7 @@ rules_version = '2';
 //   - timezone: string (optional, 1..80 chars) - IANA timezone identifier
 //   - temp: string (optional, 0..80 chars) - summary climate/temperature string
 //   - highlights: list (optional, max 10 strings of 1..100 chars each) - key highlights
+//   - affiliateUrl: string (optional, 0..500 chars) - destination affiliate link
 //   - recommendations: map (optional, keys only ['eat', 'stay', 'visit']) - field guide items
 //       each sub-map requires keys ['title', 'note', 'url']:
 //         - title: string (0..150 chars)
@@ -135,7 +136,7 @@ service cloud.firestore {
         'id', 'number', 'name', 'city', 'country', 'type',
         'lat', 'lon', 'zoom', 'pitch', 'bearing',
         'story', 'badge', 'accent',
-        'timezone', 'temp', 'highlights', 'recommendations'
+        'timezone', 'temp', 'highlights', 'affiliateUrl', 'recommendations'
       ];
       let requiredKeys = [
         'id', 'number', 'name', 'city', 'country', 'type',
@@ -163,6 +164,10 @@ service cloud.firestore {
         (!('timezone' in data) || (data.timezone is string && data.timezone.size() >= 1 && data.timezone.size() <= 80)) &&
         (!('temp' in data) || (data.temp is string && data.temp.size() <= 80)) &&
         (!('highlights' in data) || isValidHighlights(data.highlights)) &&
+        (!('affiliateUrl' in data) || (
+          data.affiliateUrl is string && data.affiliateUrl.size() <= 500 &&
+          (data.affiliateUrl == '' || isValidUrl(data.affiliateUrl))
+        )) &&
         (!('recommendations' in data) || isValidRecommendations(data.recommendations));
     }
 

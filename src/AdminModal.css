@@ -413,6 +413,12 @@
   box-shadow: 0 0 10px rgba(84, 239, 168, 0.2);
 }
 
+.form-help-text {
+  color: #7f98a9;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
