@@ -487,11 +487,15 @@ function MapView({
       markerElement.className = "map-destination-marker";
       markerElement.setAttribute("role", "img");
       markerElement.setAttribute("aria-label", name);
-      markerElement.innerHTML = `
-        <div class="marker-beacon"></div>
-        <div class="marker-core"></div>
-        <div class="marker-label">${name}</div>
-      `;
+
+      const beacon = document.createElement("div");
+      beacon.className = "marker-beacon";
+      const core = document.createElement("div");
+      core.className = "marker-core";
+      const label = document.createElement("div");
+      label.className = "marker-label";
+      label.textContent = name;
+      markerElement.append(beacon, core, label);
 
       markerRef.current = new Marker({ element: markerElement, anchor: "center" })
         .setLngLat(coordinates)
