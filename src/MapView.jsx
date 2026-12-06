@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  AttributionControl,
   Map as MapLibreMap,
   Marker,
   NavigationControl,
@@ -11,6 +12,21 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./MapView.css";
 
 // ========================================
+// FLANKHUB COPYRIGHT NOTICE (map control)
+class FlankHubCopyrightControl {
+  onAdd() {
+    this._container = document.createElement("div");
+    this._container.className = "maplibregl-ctrl flankhub-copyright";
+    this._container.textContent = `© ${new Date().getFullYear()} FlankHub`;
+    return this._container;
+  }
+
+  onRemove() {
+    this._container?.remove();
+    this._container = undefined;
+  }
+}
+
 // MAPTILER COMMERCIAL CONFIGURATION
 // ========================================
 
@@ -401,10 +417,8 @@ function MapView({
       optimizeForTerrain: true,
       // ─────────────────────────────────────────────────────────────
 
-      attributionControl: {
-        compact: true,
-        customAttribution: `<span class="flankhub-copyright">© ${new Date().getFullYear()} FlankHub</span>`,
-      },
+      // Added manually below so the map credits can sit bottom-left
+      attributionControl: false,
 
       // Full interactivity
       dragPan:         true,
@@ -458,6 +472,12 @@ function MapView({
       map.setStyle(targetStyle);
     };
     switchStyleRef.current = requestStyle;
+
+    // Required MapTiler / OpenStreetMap credits — bottom-left corner
+    map.addControl(new AttributionControl({ compact: true }), "bottom-left");
+
+    // FlankHub copyright notice — bottom-right corner, under the nav controls
+    map.addControl(new FlankHubCopyrightControl(), "bottom-right");
 
     map.addControl(
       new NavigationControl({ visualizePitch: true, showCompass: true, showZoom: true }),
