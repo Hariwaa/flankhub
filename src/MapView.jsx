@@ -401,7 +401,10 @@ function MapView({
       optimizeForTerrain: true,
       // ─────────────────────────────────────────────────────────────
 
-      attributionControl: { compact: true },
+      attributionControl: {
+        compact: true,
+        customAttribution: `© ${new Date().getFullYear()} FlankHub`,
+      },
 
       // Full interactivity
       dragPan:         true,
