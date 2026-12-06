@@ -403,7 +403,7 @@ function MapView({
 
       attributionControl: {
         compact: true,
-        customAttribution: `© ${new Date().getFullYear()} FlankHub`,
+        customAttribution: `<span class="flankhub-copyright">© ${new Date().getFullYear()} FlankHub</span>`,
       },
 
       // Full interactivity
