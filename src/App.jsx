@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import MapView from "./MapView";
 import {
@@ -15,7 +15,6 @@ import {
   Maximize2,
   Minimize2,
   Check,
-  Sliders,
   ArrowUpRight,
 } from "lucide-react";
 import {
@@ -26,8 +25,17 @@ import {
 } from "./utils/soundEffects";
 import defaultDestinations from "./data/destinations";
 import { loadDestinations } from "./firebase";
-import AdminModal from "./AdminModal";
 import "./App.css";
+
+// The admin panel is not linked anywhere on the public page: it opens only at
+// /adminpanel, and its code is split into its own chunk so regular visitors
+// never download it. Access is still enforced by Firebase Auth + Firestore rules.
+const AdminModal = lazy(() => import("./AdminModal"));
+const ADMIN_PATH = "/adminpanel";
+
+function isAdminPath() {
+  return window.location.pathname.replace(/\/+$/, "").toLowerCase() === ADMIN_PATH;
+}
 
 // Wheel geometry
 const SEGMENT_COUNT = 100;
@@ -136,7 +144,7 @@ function App() {
 
   // Dynamic 100 destinations state (backed by Firebase Firestore & LocalStorage)
   const [destinations, setDestinations] = useState(defaultDestinations);
-  const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const [isAdminOpen, setIsAdminOpen] = useState(isAdminPath);
 
   const [spinning, setSpinning] = useState(false);
   const [winnerIndex, setWinnerIndex] = useState(null);
@@ -408,20 +416,6 @@ function App() {
             title={sound ? "Sound Enabled" : "Sound Muted"}
           >
             {sound ? <Volume2 size={18} /> : <VolumeX size={18} />}
-          </button>
-
-          {/* Client Admin Panel Toggle */}
-          <button
-            className="admin-header-btn"
-            onClick={() => {
-              if (soundRef.current) playButtonTap();
-              setIsAdminOpen(true);
-            }}
-            title="Open Destination Admin Panel"
-            type="button"
-          >
-            <Sliders size={15} />
-            <span>ADMIN</span>
           </button>
         </div>
       </header>
@@ -768,18 +762,6 @@ function App() {
           <MapPin size={17} />
           <span>100 DESTINATIONS</span>
         </div>
-        <div
-          className="footer-item"
-          onClick={() => {
-            if (soundRef.current) playButtonTap();
-            setIsAdminOpen(true);
-          }}
-          style={{ cursor: "pointer" }}
-          title="Open Destination Admin Panel"
-        >
-          <Sliders size={15} />
-          <span>ADMIN DASHBOARD</span>
-        </div>
         <div className="history-area">
           <History size={16} />
           <span>RECENT DISCOVERIES</span>
@@ -803,19 +785,26 @@ function App() {
         </div>
       )}
 
-      {/* Destination Admin Panel Modal */}
-      <AdminModal
-        isOpen={isAdminOpen}
-        onClose={() => setIsAdminOpen(false)}
-        destinations={destinations}
-        onUpdateDestinations={(updatedList) => {
-          setDestinations(updatedList);
-        }}
-        onPreviewDestination={(dest) => {
-          setResult(dest);
-          setDiscoveryMode(true);
-        }}
-      />
+      {/* Destination Admin Panel Modal (only reachable at /adminpanel) */}
+      {isAdminOpen && (
+        <Suspense fallback={null}>
+          <AdminModal
+            isOpen={isAdminOpen}
+            onClose={() => {
+              setIsAdminOpen(false);
+              if (isAdminPath()) window.history.replaceState(null, "", "/");
+            }}
+            destinations={destinations}
+            onUpdateDestinations={(updatedList) => {
+              setDestinations(updatedList);
+            }}
+            onPreviewDestination={(dest) => {
+              setResult(dest);
+              setDiscoveryMode(true);
+            }}
+          />
+        </Suspense>
+      )}
 
       <div className="demo-note">
         POWERED BY FLANKHUB · 100 VERIFIED DESTINATIONS ·

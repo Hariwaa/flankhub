@@ -3327,30 +3327,6 @@ body,
 }
 
 
-/* Admin header toggle button */
-.admin-header-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  background: rgba(84, 239, 168, 0.12);
-  border: 1px solid rgba(84, 239, 168, 0.38);
-  border-radius: 20px;
-  color: #63e8ac;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.admin-header-btn:hover {
-  background: rgba(84, 239, 168, 0.25);
-  border-color: #54efa8;
-  color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 0 14px rgba(84, 239, 168, 0.35);
-}
 
 /* ========================================================
    TEXT-ONLY DESTINATION PANEL & FIELD GUIDE CARDS
@@ -3585,8 +3561,7 @@ body,
     gap: 12px;
   }
 
-  .live-indicator,
-  .admin-header-btn {
+  .live-indicator {
     display: none;
   }
 }
@@ -3650,8 +3625,7 @@ body,
     gap: 7px;
   }
 
-  .live-indicator,
-  .admin-header-btn {
+  .live-indicator {
     display: none;
   }
 
