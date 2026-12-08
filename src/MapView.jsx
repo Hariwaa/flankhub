@@ -144,7 +144,7 @@ function getFlightDuration(distanceMeters, fallbackDuration = FOCUS_DURATION) {
 // GREENLAND PERMANENT MARKER
 // ========================================
 
-const GREENLAND_LNG_LAT = [-42.6043, 71.7069]; // Central Greenland ice sheet
+const GREENLAND_LNG_LAT = [-45.50737136573797, 62.10842120249408]; // Sermersooq Municipality, southern Greenland
 
 function createGreenlandMarker(map) {
   const el = document.createElement("div");
@@ -161,7 +161,7 @@ function createGreenlandMarker(map) {
     <div class="greenland-popup-header">
       <div class="greenland-popup-meta">
         <span class="greenland-popup-badge"></span>
-        <span class="greenland-popup-coords">GREENLAND · 71.71°N, 42.60°W</span>
+        <span class="greenland-popup-coords">GREENLAND · 62.11°N, 45.51°W</span>
       </div>
       <button type="button" class="greenland-popup-close" aria-label="Close popup">&times;</button>
     </div>
