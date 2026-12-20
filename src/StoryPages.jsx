@@ -176,8 +176,6 @@ export function WelcomeLanding({ onNavigate }) {
       <PageMasthead active="welcome" onNavigate={onNavigate} />
       <section className="bored-hero">
         <div className="hero-art-wrap">
-          <div className="hero-map-orbit orbit-one" />
-          <div className="hero-map-orbit orbit-two" />
           <span className="map-pin pin-one" aria-hidden="true">
             <MapPinned size={18} />
           </span>
