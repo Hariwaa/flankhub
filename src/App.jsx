@@ -25,7 +25,7 @@ import {
 } from "./utils/soundEffects";
 import defaultDestinations from "./data/destinations";
 import { loadDestinations } from "./firebase";
-import { AboutPage, BoredLanding } from "./StoryPages";
+import { AboutPage, WelcomeLanding } from "./StoryPages";
 import "./App.css";
 
 // The admin panel is not linked anywhere on the public page: it opens only at
@@ -138,7 +138,7 @@ function getSafeExternalUrl(value) {
   }
 }
 
-function MapExperience() {
+function MapExperience({ onNavigate }) {
   const wheelRef = useRef(null);
   const rotationRef = useRef(0);
   const spinTweenRef = useRef(null);
@@ -379,7 +379,25 @@ function MapExperience() {
             Who we following today, Spin it
           </div>
 
-          <a className="bored-nav-button" href="/bored" aria-label="Open the Welcome page">
+          <a
+            className="bored-nav-button"
+            href="/welcome"
+            aria-label="Open the Welcome page"
+            onClick={(event) => {
+              if (
+                event.defaultPrevented ||
+                event.button !== 0 ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+              ) {
+                return;
+              }
+              event.preventDefault();
+              if (onNavigate) onNavigate("/welcome");
+            }}
+          >
             <Sparkles size={15} /> Welcome <ArrowUpRight size={14} />
           </a>
 
@@ -818,15 +836,51 @@ function MapExperience() {
   );
 }
 
+function getNormalizedRoute() {
+  const path = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+  return path || "/";
+}
+
 function App() {
-  const route = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+  const [route, setRoute] = useState(() => {
+    const current = getNormalizedRoute();
+    return current === "/bored" ? "/welcome" : current;
+  });
+
+  const navigateTo = (targetPath) => {
+    const normalized = targetPath.replace(/\/+$/, "").toLowerCase() || "/";
+    if (window.location.pathname !== normalized) {
+      window.history.pushState({}, "", normalized);
+    }
+    setRoute(normalized);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  };
 
   useEffect(() => {
-    const isStoryRoute = route === "/bored" || route === "/about";
+    const handlePopState = () => {
+      const current = getNormalizedRoute();
+      if (current === "/bored") {
+        window.history.replaceState({}, "", "/welcome");
+        setRoute("/welcome");
+        return;
+      }
+      setRoute(current);
+    };
+
+    if (getNormalizedRoute() === "/bored") {
+      window.history.replaceState({}, "", "/welcome");
+    }
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  useEffect(() => {
+    const isStoryRoute = route === "/welcome" || route === "/about";
     document.documentElement.classList.toggle("story-scroll-page", isStoryRoute);
     document.body.classList.toggle("story-scroll-page", isStoryRoute);
 
-    if (route === "/bored") {
+    if (route === "/welcome") {
       document.title = "Welcome | Flankhub Stories";
     } else if (route === "/about") {
       document.title = "About Flankhub";
@@ -840,9 +894,9 @@ function App() {
     };
   }, [route]);
 
-  if (route === "/bored") return <BoredLanding />;
-  if (route === "/about") return <AboutPage />;
-  return <MapExperience />;
+  if (route === "/welcome") return <WelcomeLanding onNavigate={navigateTo} />;
+  if (route === "/about") return <AboutPage onNavigate={navigateTo} />;
+  return <MapExperience onNavigate={navigateTo} />;
 }
 
 export default App;
