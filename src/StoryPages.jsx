@@ -225,11 +225,44 @@ function StoryReaderModal({ storyIndex, onClose, onSelectIndex }) {
   );
 }
 
+function useParchmentReady() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const img = new Image();
+    img.src = "/welcome-parchment.jpeg";
+
+    const markReady = () => {
+      if (active) setReady(true);
+    };
+
+    if (img.complete) {
+      markReady();
+      return () => {
+        active = false;
+      };
+    }
+
+    img.addEventListener("load", markReady);
+    img.addEventListener("error", markReady);
+
+    return () => {
+      active = false;
+      img.removeEventListener("load", markReady);
+      img.removeEventListener("error", markReady);
+    };
+  }, []);
+
+  return ready;
+}
+
 export function WelcomeLanding({ onNavigate }) {
   const [activeStoryIndex, setActiveStoryIndex] = useState(null);
+  const bgReady = useParchmentReady();
 
   return (
-    <main className="story-site">
+    <main className={`story-site${bgReady ? " is-bg-ready" : ""}`}>
       <PageMasthead active="welcome" onNavigate={onNavigate} />
       <section className="bored-hero">
         <div className="hero-copy">
@@ -427,8 +460,10 @@ export function WelcomeLanding({ onNavigate }) {
 export const BoredLanding = WelcomeLanding;
 
 export function AboutPage({ onNavigate }) {
+  const bgReady = useParchmentReady();
+
   return (
-    <main className="story-site about-site">
+    <main className={`story-site about-site${bgReady ? " is-bg-ready" : ""}`}>
       <PageMasthead active="about" onNavigate={onNavigate} />
       <section className="about-hero">
         <p className="story-eyebrow">

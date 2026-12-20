@@ -34,6 +34,12 @@
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.story-site.is-bg-ready::before {
+  opacity: 1;
 }
 
 .story-site > * {
