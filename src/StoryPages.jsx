@@ -265,6 +265,24 @@ export function WelcomeLanding({ onNavigate }) {
     <main className={`story-site${bgReady ? " is-bg-ready" : ""}`}>
       <PageMasthead active="welcome" onNavigate={onNavigate} />
       <section className="bored-hero">
+        <div className="hero-art-wrap">
+          <div className="hero-map-orbit orbit-one" />
+          <div className="hero-map-orbit orbit-two" />
+          <span className="map-pin pin-one" aria-hidden="true">
+            <MapPinned size={18} />
+          </span>
+          <span className="map-pin pin-two" aria-hidden="true">
+            <MapPinned size={16} />
+          </span>
+          <img
+            className="hero-art"
+            src="/bored-welcome.jpeg"
+            alt="Illustration of a person holding a phone and a remote while sitting in an armchair"
+          />
+          <span className="hero-art-caption">
+            A moment to look beyond the screen
+          </span>
+        </div>
         <div className="hero-copy">
           <p className="story-eyebrow">
             <span /> A FLANKHUB STORY COLLECTION
@@ -294,24 +312,6 @@ export function WelcomeLanding({ onNavigate }) {
           <div className="hero-coordinate">
             <MapPinned size={15} /> 5 STORIES · MANY POINTS OF VIEW
           </div>
-        </div>
-        <div className="hero-art-wrap">
-          <div className="hero-map-orbit orbit-one" />
-          <div className="hero-map-orbit orbit-two" />
-          <span className="map-pin pin-one" aria-hidden="true">
-            <MapPinned size={18} />
-          </span>
-          <span className="map-pin pin-two" aria-hidden="true">
-            <MapPinned size={16} />
-          </span>
-          <img
-            className="hero-art"
-            src="/bored-welcome.jpeg"
-            alt="Illustration of a person holding a phone and a remote while sitting in an armchair"
-          />
-          <span className="hero-art-caption">
-            A moment to look beyond the screen
-          </span>
         </div>
         <div className="hero-index">
           <span>FH / 001</span>
@@ -466,6 +466,15 @@ export function AboutPage({ onNavigate }) {
     <main className={`story-site about-site${bgReady ? " is-bg-ready" : ""}`}>
       <PageMasthead active="about" onNavigate={onNavigate} />
       <section className="about-hero">
+        <figure className="about-figure">
+          <img
+            src="/bored-wealth-story.jpeg"
+            alt="Illustrated human evolution and changing measures of wealth on aged parchment"
+          />
+          <figcaption>
+            <MapPinned size={14} /> A shared past, seen from many places
+          </figcaption>
+        </figure>
         <p className="story-eyebrow">
           <span /> ABOUT FLANKHUB
         </p>
@@ -505,15 +514,6 @@ export function AboutPage({ onNavigate }) {
               </NavLink>
             </div>
           </div>
-          <figure className="about-figure">
-            <img
-              src="/bored-wealth-story.jpeg"
-              alt="Illustrated human evolution and changing measures of wealth on aged parchment"
-            />
-            <figcaption>
-              <MapPinned size={14} /> A shared past, seen from many places
-            </figcaption>
-          </figure>
         </div>
         <div className="about-route">
           <span>01 — STORIES</span>
