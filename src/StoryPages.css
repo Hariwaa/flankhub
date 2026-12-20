@@ -217,7 +217,8 @@ body.story-scroll-page #root {
 .hero-copy {
   position: relative;
   z-index: 1;
-  max-width: 720px;
+  width: 100%;
+  max-width: 1000px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -250,6 +251,14 @@ body.story-scroll-page #root {
   color: var(--ink);
 }
 
+.hero-copy h1 > span {
+  display: block;
+}
+
+.hero-copy h1 {
+  font-size: clamp(38px, 5vw, 70px);
+}
+
 .hero-copy h1 em,
 .about-hero h1 em,
 .section-heading h2 em {
@@ -263,6 +272,23 @@ body.story-scroll-page #root {
   color: var(--muted-ink);
   font-size: clamp(16px, 1.35vw, 18px);
   line-height: 1.72;
+}
+
+.hero-intro-copy {
+  width: min(100%, 860px);
+  margin: 21px auto 0;
+  color: var(--muted-ink);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.72;
+  text-align: left;
+}
+
+.hero-intro-copy p {
+  margin: 0 0 14px;
+}
+
+.hero-intro-copy p:last-child {
+  margin-bottom: 0;
 }
 
 .hero-actions {
@@ -699,11 +725,12 @@ body.story-scroll-page #root {
   max-width: 900px;
   font-size: clamp(34px, 3.7vw, 48px);
   line-height: 1.12;
+  white-space: nowrap;
 }
 
 .section-heading h2 > span,
 .section-heading h2 > em {
-  display: block;
+  display: inline;
 }
 
 .story-text-list {
@@ -1214,9 +1241,9 @@ body.story-scroll-page #root {
   .story-masthead {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 6px;
     min-height: 0;
-    padding: 12px 16px;
+    padding: 8px 14px;
   }
 
   .story-brand {
@@ -1242,15 +1269,17 @@ body.story-scroll-page #root {
   .story-nav {
     width: 100%;
     justify-content: space-between;
-    gap: 10px;
-    padding-top: 8px;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding-top: 5px;
     border-top: 1px solid var(--line);
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .story-nav .story-nav-map {
-    padding: 8px 12px;
-    font-size: 12px;
+    gap: 4px;
+    padding: 6px 8px;
+    font-size: 10px;
   }
 
   .bored-hero {
@@ -1471,13 +1500,16 @@ body.story-scroll-page #root {
 /* Very small phones */
 @media (max-width: 400px) {
   .story-nav {
-    flex-wrap: wrap;
-    row-gap: 8px;
+    flex-wrap: nowrap;
+    gap: 4px;
+    font-size: 10px;
   }
 
   .story-nav .story-nav-map {
-    width: 100%;
-    justify-content: center;
+    width: auto;
+    justify-content: initial;
+    padding: 6px 7px;
+    font-size: 9px;
   }
 
   .hero-actions {

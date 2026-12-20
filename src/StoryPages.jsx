@@ -175,36 +175,6 @@ export function WelcomeLanding({ onNavigate }) {
     <main className={`story-site${bgReady ? " is-bg-ready" : ""}`}>
       <PageMasthead active="welcome" onNavigate={onNavigate} />
       <section className="bored-hero">
-        <div className="hero-copy">
-          <p className="story-eyebrow">
-            <span /> A FLANKHUB STORY COLLECTION
-          </p>
-          <h1>
-            If you’re bored,
-            <br />
-            it might be your <em>own fault.</em>
-          </h1>
-          <p className="hero-lede">
-            The world is full of lives unlike our own. Step outside your time,
-            place, and point of view through stories of struggle, resilience,
-            and change.
-          </p>
-          <div className="hero-actions">
-            <a className="story-primary-button" href="#stories">
-              Meet the stories <ArrowRight size={17} />
-            </a>
-            <NavLink
-              className="story-text-link"
-              href="/about"
-              onNavigate={onNavigate}
-            >
-              Why Flankhub <ArrowRight size={15} />
-            </NavLink>
-          </div>
-          <div className="hero-coordinate">
-            <MapPinned size={15} /> 5 STORIES · MANY POINTS OF VIEW
-          </div>
-        </div>
         <div className="hero-art-wrap">
           <div className="hero-map-orbit orbit-one" />
           <div className="hero-map-orbit orbit-two" />
@@ -222,6 +192,54 @@ export function WelcomeLanding({ onNavigate }) {
           <span className="hero-art-caption">
             A moment to look beyond the screen
           </span>
+        </div>
+        <div className="hero-copy">
+          <p className="story-eyebrow">
+            <span /> A FLANKHUB STORY COLLECTION
+          </p>
+          <h1>
+            <span>If you’re bored,</span>
+            <span>it might be your <em>own fault.</em></span>
+          </h1>
+          <div className="hero-intro-copy">
+            <p>
+              If you’re bored, it might be your own fault. Do you ever regard
+              yourself as one dimensional? Or two dimensional, with a remote in
+              one hand and your phone in the other?
+            </p>
+            <p>
+              Have you ever asked why everyone seems so zonked out and
+              disconnected while living in an increasingly interconnected
+              world? How did we get here in a world where there is instant
+              access to all sorts of information from the past, present, and
+              even the future?
+            </p>
+            <p>
+              Why do we remain so attached to our own locality, time zone, and
+              our particular station in life, the socio-economic system we were
+              born into? Can people who live at opposite ends of the world, or
+              even those who lived decades or centuries ago enrich us? Can they
+              expand our horizons with stories about their struggles,
+              resilience, and triumphs?
+            </p>
+            <p>
+              Have you ever wondered how your luck might have changed had you
+              been born into a completely different decade or century? How
+              lucky or unlucky would it have been for you to be of a different
+              ethnicity or race? Have you thought about what your every-day
+              experiences might be like?
+            </p>
+            <p>
+              The ability to explore how a random individual living decades or
+              even centuries ago, in their own socio-economic environment, is
+              actually possible. If our station in life is truly random, then
+              you might have been one of the fascinating individuals described
+              below. What you take from it is completely up to you.
+            </p>
+          </div>
+          {/* <div className="hero-coordinate">
+            <MapPinned size={15} /> 5 STORIES · MANY POINTS OF VIEW
+          </div> */}
         </div>
         <div className="hero-index">
           <span>FH / 001</span>
@@ -244,7 +262,7 @@ export function WelcomeLanding({ onNavigate }) {
         <div className="section-heading">
           <p className="story-eyebrow">A DIFFERENT WINDOW ON THE WORLD</p>
           <h2>
-            <span>Five lives.</span>
+            <span>Five lives.</span>{" "}
             <em>Five perspectives.</em>
           </h2>
         </div>
