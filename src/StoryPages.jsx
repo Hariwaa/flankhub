@@ -2,12 +2,9 @@ import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   Compass,
   Globe2,
   MapPinned,
-  Sparkles,
-  X,
 } from "lucide-react";
 import "./StoryPages.css";
 
@@ -139,92 +136,6 @@ function PageMasthead({ active, onNavigate }) {
   );
 }
 
-function StoryReaderModal({ storyIndex, onClose, onSelectIndex }) {
-  const story = stories[storyIndex];
-  const hasPrev = storyIndex > 0;
-  const hasNext = storyIndex < stories.length - 1;
-
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") onClose();
-      if (event.key === "ArrowLeft" && hasPrev) onSelectIndex(storyIndex - 1);
-      if (event.key === "ArrowRight" && hasNext) onSelectIndex(storyIndex + 1);
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [storyIndex, hasPrev, hasNext, onClose, onSelectIndex]);
-
-  if (!story) return null;
-
-  return (
-    <div
-      className="story-modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="story-modal-title"
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
-      <article className="story-modal-sheet">
-        <div className="story-modal-header">
-          <div className="story-modal-meta">
-            <span className="story-modal-number">STORY {story.number} / 0{stories.length}</span>
-            <span className="story-coordinate-label">
-              <MapPinned size={14} /> {story.place}
-            </span>
-          </div>
-          <button
-            type="button"
-            className="story-modal-close"
-            onClick={onClose}
-            aria-label="Close story reader"
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        <div className="story-modal-body">
-          <p className="story-period">{story.period}</p>
-          <h2 id="story-modal-title">{story.title}</h2>
-          <p className="story-modal-excerpt">{story.excerpt}</p>
-          <div className="story-modal-divider" />
-          <p className="story-modal-detail">{story.detail}</p>
-        </div>
-
-        <div className="story-modal-footer">
-          <button
-            type="button"
-            className="story-modal-nav-btn"
-            disabled={!hasPrev}
-            onClick={() => onSelectIndex(storyIndex - 1)}
-          >
-            <ArrowLeft size={15} /> Previous
-          </button>
-          <span className="story-modal-progress">
-            {story.number} of 0{stories.length}
-          </span>
-          <button
-            type="button"
-            className="story-modal-nav-btn"
-            disabled={!hasNext}
-            onClick={() => onSelectIndex(storyIndex + 1)}
-          >
-            Next story <ArrowRight size={15} />
-          </button>
-        </div>
-      </article>
-    </div>
-  );
-}
-
 function useParchmentReady() {
   const [ready, setReady] = useState(false);
 
@@ -258,31 +169,12 @@ function useParchmentReady() {
 }
 
 export function WelcomeLanding({ onNavigate }) {
-  const [activeStoryIndex, setActiveStoryIndex] = useState(null);
   const bgReady = useParchmentReady();
 
   return (
     <main className={`story-site${bgReady ? " is-bg-ready" : ""}`}>
       <PageMasthead active="welcome" onNavigate={onNavigate} />
       <section className="bored-hero">
-        <div className="hero-art-wrap">
-          <div className="hero-map-orbit orbit-one" />
-          <div className="hero-map-orbit orbit-two" />
-          <span className="map-pin pin-one" aria-hidden="true">
-            <MapPinned size={18} />
-          </span>
-          <span className="map-pin pin-two" aria-hidden="true">
-            <MapPinned size={16} />
-          </span>
-          <img
-            className="hero-art"
-            src="/bored-welcome.jpeg"
-            alt="Illustration of a person holding a phone and a remote while sitting in an armchair"
-          />
-          <span className="hero-art-caption">
-            A moment to look beyond the screen
-          </span>
-        </div>
         <div className="hero-copy">
           <p className="story-eyebrow">
             <span /> A FLANKHUB STORY COLLECTION
@@ -313,6 +205,24 @@ export function WelcomeLanding({ onNavigate }) {
             <MapPinned size={15} /> 5 STORIES · MANY POINTS OF VIEW
           </div>
         </div>
+        <div className="hero-art-wrap">
+          <div className="hero-map-orbit orbit-one" />
+          <div className="hero-map-orbit orbit-two" />
+          <span className="map-pin pin-one" aria-hidden="true">
+            <MapPinned size={18} />
+          </span>
+          <span className="map-pin pin-two" aria-hidden="true">
+            <MapPinned size={16} />
+          </span>
+          <img
+            className="hero-art"
+            src="/bored-welcome.jpeg"
+            alt="Illustration of a person holding a phone and a remote while sitting in an armchair"
+          />
+          <span className="hero-art-caption">
+            A moment to look beyond the screen
+          </span>
+        </div>
         <div className="hero-index">
           <span>FH / 001</span>
           <span>HUMAN STORIES, GLOBAL PERSPECTIVES</span>
@@ -332,90 +242,29 @@ export function WelcomeLanding({ onNavigate }) {
 
       <section className="stories-section" id="stories">
         <div className="section-heading">
-          <div>
-            <p className="story-eyebrow">A DIFFERENT WINDOW ON THE WORLD</p>
-            <h2>
-              Five lives. <em>Five perspectives.</em>
-            </h2>
-          </div>
-          <p className="section-side-note">
-            Each story opens a small window into another time, place, and set of
-            circumstances.
-          </p>
+          <p className="story-eyebrow">A DIFFERENT WINDOW ON THE WORLD</p>
+          <h2>
+            <span>Five lives.</span>
+            <em>Five perspectives.</em>
+          </h2>
         </div>
-        <div className="story-grid">
-          {stories.map((story, index) => (
-            <article
-              className="launch-story-card launch-story-card-interactive"
-              key={story.number}
-              role="button"
-              tabIndex={0}
-              aria-label={`Read story ${story.number}: ${story.title}`}
-              onClick={() => setActiveStoryIndex(index)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  setActiveStoryIndex(index);
-                }
-              }}
-            >
-              <div className="story-card-top">
-                <span className="launch-story-number">{story.number}</span>
-                <span className="story-coordinate-label">
-                  <MapPinned size={14} /> {story.place}
-                </span>
+        <div className="story-text-list">
+          {stories.map((story) => (
+            <article className="story-text-entry" key={story.number}>
+              <div className="story-text-index">
+                <span>{story.number}</span>
+                <span className="story-text-rule" />
               </div>
-              <p className="story-period">{story.period}</p>
-              <h3>{story.title}</h3>
-              <p className="story-excerpt">{story.excerpt}</p>
-              <div className="story-card-open-btn" aria-hidden="true">
-                <span className="story-card-open-label">
-                  <BookOpen size={14} /> Read this account
-                </span>
-                <ArrowRight size={15} />
+              <div className="story-text-content">
+                <div className="story-text-meta">
+                  <span>{story.period}</span>
+                  <span><MapPinned size={14} /> {story.place}</span>
+                </div>
+                <h3>{story.title}</h3>
+                <p>{story.detail}</p>
               </div>
             </article>
           ))}
-          <NavLink
-            className="launch-story-card launch-story-card-interactive launch-story-card-cta"
-            href="/"
-            onNavigate={onNavigate}
-            aria-label="Explore the map — 100 destinations"
-          >
-            <div className="story-card-top">
-              <span className="launch-story-number">06+</span>
-              <span className="story-coordinate-label">
-                <Globe2 size={14} /> 100 destinations
-              </span>
-            </div>
-            <p className="story-period">Keep discovering</p>
-            <h3>Spin the globe for more perspectives</h3>
-            <p className="story-excerpt">
-              Return to the interactive map to explore 100 curated places across
-              every corner of the world.
-            </p>
-            <div className="story-card-open-btn story-card-open-link" aria-hidden="true">
-              <span className="story-card-open-label">
-                <Compass size={14} /> Explore the map
-              </span>
-              <ArrowRight size={15} />
-            </div>
-          </NavLink>
-        </div>
-        <div className="story-image-note">
-          <img
-            src="/bored-wealth-story.jpeg"
-            alt="Parchment illustration comparing people and wealth at different scales"
-            loading="lazy"
-          />
-          <div>
-            <Sparkles size={18} />
-            <p>
-              Our circumstances shape the paths we can take. Looking at those
-              differences can help us see how connected our histories really
-              are.
-            </p>
-          </div>
         </div>
       </section>
 
@@ -446,13 +295,6 @@ export function WelcomeLanding({ onNavigate }) {
         </NavLink>
       </footer>
 
-      {activeStoryIndex !== null && (
-        <StoryReaderModal
-          storyIndex={activeStoryIndex}
-          onClose={() => setActiveStoryIndex(null)}
-          onSelectIndex={setActiveStoryIndex}
-        />
-      )}
     </main>
   );
 }

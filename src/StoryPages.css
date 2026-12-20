@@ -685,6 +685,98 @@ body.story-scroll-page #root {
   color: var(--green-deep);
 }
 
+/* Plain reading layout for the launch stories */
+.section-heading {
+  display: block;
+  margin-bottom: clamp(34px, 5vw, 62px);
+}
+
+.section-heading .story-eyebrow {
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  max-width: 900px;
+  font-size: clamp(34px, 3.7vw, 48px);
+  line-height: 1.12;
+}
+
+.section-heading h2 > span,
+.section-heading h2 > em {
+  display: block;
+}
+
+.story-text-list {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.story-text-entry {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 42px);
+  padding: clamp(28px, 4vw, 48px) 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.story-text-index {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--green-deep);
+  font: 800 13px/1 Inter, Arial, sans-serif;
+  letter-spacing: 1.2px;
+}
+
+.story-text-rule {
+  width: 1px;
+  flex: 1 1 auto;
+  min-height: 54px;
+  background: var(--line);
+}
+
+.story-text-content { min-width: 0; }
+
+.story-text-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  color: var(--green-deep);
+  font: 750 10px/1.5 Inter, Arial, sans-serif;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.story-text-meta > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: .3px;
+  text-transform: none;
+}
+
+.story-text-meta svg { flex: 0 0 auto; }
+
+.story-text-content h3 {
+  margin: 11px 0 14px;
+  color: var(--ink);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.story-text-content > p {
+  max-width: 850px;
+  margin: 0;
+  color: var(--muted-ink);
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
 /* Landing End CTA */
 .landing-end {
   display: flex;
@@ -1246,11 +1338,24 @@ body.story-scroll-page #root {
   }
 
   .section-heading {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    display: block;
     margin-bottom: 24px;
   }
+
+  .section-heading h2 {
+    font-size: clamp(31px, 8vw, 42px);
+  }
+
+  .story-text-entry {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 12px;
+    padding: 26px 0;
+  }
+
+  .story-text-index { font-size: 11px; }
+  .story-text-meta { gap: 6px 12px; font-size: 9px; }
+  .story-text-content h3 { margin: 9px 0 11px; font-size: 23px; }
+  .story-text-content > p { font-size: 15px; line-height: 1.72; }
 
   .section-side-note {
     max-width: none;
