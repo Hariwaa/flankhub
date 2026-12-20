@@ -1372,7 +1372,14 @@ body.story-scroll-page #root {
   }
 
   .section-heading h2 {
-    font-size: clamp(31px, 8vw, 42px);
+    max-width: 100%;
+    font-size: clamp(26px, 7vw, 38px);
+    white-space: normal;
+  }
+
+  .section-heading h2 > span,
+  .section-heading h2 > em {
+    display: block;
   }
 
   .story-text-entry {
