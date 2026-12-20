@@ -291,11 +291,11 @@
 
 .greenland-popup {
   position: fixed;
-  top: clamp(88px, 11vh, 116px);
+  top: 50%;
   right: clamp(18px, 2.2vw, 32px);
   z-index: 9999;
-  width: min(460px, 31vw);
-  max-height: calc(100vh - 230px);
+  width: min(460px, 29vw);
+  max-height: calc(100vh - 220px);
   display: flex;
   flex-direction: column;
   background: linear-gradient(165deg, rgba(10, 18, 34, 0.96), rgba(5, 10, 20, 0.98));
@@ -314,7 +314,7 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateX(18px) scale(0.98);
+  transform: translate(18px, -50%) scale(0.98);
   transition:
     opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
@@ -325,7 +325,7 @@
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translateX(0) scale(1);
+  transform: translate(0, -50%) scale(1);
 }
 
 .greenland-popup::before {
