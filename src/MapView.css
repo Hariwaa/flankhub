@@ -291,8 +291,11 @@
 
 .greenland-popup {
   position: fixed;
+  top: clamp(88px, 11vh, 116px);
+  right: clamp(18px, 2.2vw, 32px);
   z-index: 9999;
-  width: min(390px, calc(100vw - 32px));
+  width: min(460px, 31vw);
+  max-height: calc(100vh - 230px);
   display: flex;
   flex-direction: column;
   background: linear-gradient(165deg, rgba(10, 18, 34, 0.96), rgba(5, 10, 20, 0.98));
@@ -311,18 +314,18 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(6px) scale(0.97);
+  transform: translateX(18px) scale(0.98);
   transition:
-    opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.2s;
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.24s;
 }
 
 .greenland-popup.is-visible {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translateY(0) scale(1);
+  transform: translateX(0) scale(1);
 }
 
 .greenland-popup::before {
@@ -340,7 +343,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 52px 16px 18px;
+  padding: 18px 56px 18px 24px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.02);
   flex-shrink: 0;
@@ -362,24 +365,25 @@
 }
 
 .greenland-popup-coords {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.3px;
+  line-height: 1.4;
   text-transform: uppercase;
   color: #ff9c52;
 }
 
 .greenland-popup-close {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 26px;
-  height: 26px;
+  top: 14px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
   color: #9fb0c7;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1;
   display: flex;
   align-items: center;
@@ -396,18 +400,38 @@
 }
 
 .greenland-popup-body {
-  padding: 14px 18px 18px;
-  max-height: min(300px, 52vh);
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 20px 24px 24px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 14.5px;
+  line-height: 1.75;
   color: #cfdbe8;
   font-weight: 400;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 140, 66, 0.35) transparent;
+}
+
+.greenland-popup-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.greenland-popup-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.greenland-popup-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 140, 66, 0.35);
+  border-radius: 999px;
+}
+
+.greenland-popup-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 140, 66, 0.55);
 }
 
 .greenland-popup-body p {
-  margin: 0 0 11px;
+  margin: 0 0 14px;
 }
 
 .greenland-popup-body p:last-child {
@@ -417,16 +441,71 @@
 .greenland-popup-question {
   color: #ffb067;
   font-weight: 600;
-  font-size: 13.5px;
-  margin-top: 14px !important;
+  font-size: 15px;
+  margin-top: 18px !important;
 }
 
 .greenland-popup-answer {
-  padding: 10px 12px;
-  border-left: 2.5px solid #ff7b1c;
+  padding: 13px 16px;
+  border-left: 3px solid #ff7b1c;
   background: rgba(255, 107, 0, 0.08);
   border-radius: 0 8px 8px 0;
   color: #eef4fb;
   font-weight: 500;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .greenland-popup {
+    width: min(400px, calc(100vw - 36px));
+    max-height: calc(100vh - 200px);
+  }
+}
+
+/* Mobile bottom sheet */
+@media (max-width: 760px) {
+  .greenland-popup {
+    top: auto;
+    right: 12px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: 12px;
+    width: auto;
+    max-height: 70dvh;
+    border-radius: 16px;
+    transform: translateY(18px) scale(0.98);
+  }
+
+  .greenland-popup.is-visible {
+    transform: translateY(0) scale(1);
+  }
+
+  .greenland-popup-header {
+    padding: 14px 48px 14px 16px;
+  }
+
+  .greenland-popup-coords {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .greenland-popup-close {
+    top: 11px;
+    right: 12px;
+  }
+
+  .greenland-popup-body {
+    padding: 16px 18px 20px;
+    font-size: 13.5px;
+    line-height: 1.68;
+  }
+
+  .greenland-popup-question {
+    font-size: 14px;
+    margin-top: 14px !important;
+  }
+
+  .greenland-popup-answer {
+    padding: 11px 13px;
+  }
 }
 

@@ -155,7 +155,7 @@ function MapExperience({ onNavigate }) {
   const [returningToWorld, setReturningToWorld] = useState(false);
   const [history, setHistory] = useState([]);
   const [sound, setSound] = useState(false);
-  const [mapMode, setMapMode] = useState("day");
+  const [mapMode, setMapMode] = useState("night");
 
   // Interactive HUD state
   const [cardMinimized, setCardMinimized] = useState(false);

@@ -151,17 +151,17 @@ function createGreenlandMarker(map) {
   el.className = "greenland-dot";
   el.setAttribute("role", "button");
   el.setAttribute("tabindex", "0");
-  el.setAttribute("aria-label", "Greenland location marker");
+  el.setAttribute("aria-label", "Sermersooq Municipality, Greenland marker");
 
   const popup = document.createElement("div");
   popup.className = "greenland-popup";
   popup.setAttribute("role", "dialog");
-  popup.setAttribute("aria-label", "Greenland coordinates");
+  popup.setAttribute("aria-label", "Sermersooq Municipality, Greenland story");
   popup.innerHTML = `
     <div class="greenland-popup-header">
       <div class="greenland-popup-meta">
         <span class="greenland-popup-badge"></span>
-        <span class="greenland-popup-coords">GREENLAND · 62.11°N, 45.51°W</span>
+        <span class="greenland-popup-coords">SERMERSOOQ MUNICIPALITY · 62.1084°N, 45.5074°W</span>
       </div>
       <button type="button" class="greenland-popup-close" aria-label="Close popup">&times;</button>
     </div>
@@ -178,33 +178,6 @@ function createGreenlandMarker(map) {
   let isPinned = false;
   let isOpen = false;
 
-  const positionPopup = () => {
-    const rect = el.getBoundingClientRect();
-    const margin = 16;
-    const gap = 14;
-    const popW = popup.offsetWidth || 380;
-    const popH = popup.offsetHeight || 360;
-
-    // Prefer opening to the right of the dot; flip left if near right edge
-    let left = rect.right + gap;
-    if (left + popW > window.innerWidth - margin) {
-      left = rect.left - popW - gap;
-    }
-    if (left < margin) {
-      left = Math.max(margin, (window.innerWidth - popW) / 2);
-    }
-
-    // Vertically center on the dot, clamped inside viewport
-    let top = rect.top + rect.height / 2 - popH / 2;
-    if (top < margin) top = margin;
-    if (top + popH > window.innerHeight - margin) {
-      top = Math.max(margin, window.innerHeight - popH - margin);
-    }
-
-    popup.style.left = `${Math.round(left)}px`;
-    popup.style.top = `${Math.round(top)}px`;
-  };
-
   const openPopup = () => {
     if (hideTimer) {
       clearTimeout(hideTimer);
@@ -214,7 +187,6 @@ function createGreenlandMarker(map) {
       isOpen = true;
       popup.classList.add("is-visible");
     }
-    positionPopup();
   };
 
   const scheduleClose = () => {
@@ -223,7 +195,7 @@ function createGreenlandMarker(map) {
     hideTimer = setTimeout(() => {
       isOpen = false;
       popup.classList.remove("is-visible");
-    }, 220);
+    }, 350);
   };
 
   const forceClose = () => {
@@ -266,8 +238,10 @@ function createGreenlandMarker(map) {
     e.stopPropagation();
     forceClose();
   };
-  const onMapMove = () => {
-    if (isOpen) positionPopup();
+  const onWindowKeyDown = (e) => {
+    if (e.key === "Escape" && isOpen) {
+      forceClose();
+    }
   };
 
   el.addEventListener("mouseenter", onDotEnter);
@@ -277,7 +251,7 @@ function createGreenlandMarker(map) {
   popup.addEventListener("mouseenter", onPopupEnter);
   popup.addEventListener("mouseleave", onPopupLeave);
   closeBtn?.addEventListener("click", onCloseClick);
-  map.on("move", onMapMove);
+  window.addEventListener("keydown", onWindowKeyDown);
 
   const marker = new Marker({ element: el, anchor: "center" })
     .setLngLat(GREENLAND_LNG_LAT)
@@ -292,7 +266,7 @@ function createGreenlandMarker(map) {
     popup.removeEventListener("mouseenter", onPopupEnter);
     popup.removeEventListener("mouseleave", onPopupLeave);
     closeBtn?.removeEventListener("click", onCloseClick);
-    map.off("move", onMapMove);
+    window.removeEventListener("keydown", onWindowKeyDown);
     marker.remove();
     popup.remove();
   };
@@ -350,7 +324,7 @@ function MapView({
   onFocusComplete,
   returnToOverview = false,
   onReturnComplete,
-  mapMode = "day",
+  mapMode = "night",
 }) {
   const [mapStatus, setMapStatus] = useState("loading");
   const containerRef  = useRef(null);
