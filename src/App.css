@@ -145,6 +145,44 @@
   place-items: center;
 }
 
+/* Kept in the header markup and state for a future sound-control reintroduction. */
+.sound-button-preserved {
+  display: none;
+}
+
+.bored-nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid rgba(164, 222, 184, .62);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(38, 132, 91, .96), rgba(10, 67, 58, .96));
+  color: #f2fff6;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-decoration: none;
+  box-shadow: 0 5px 16px rgba(6, 28, 24, .32), inset 0 1px 0 rgba(255, 255, 255, .14);
+  transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.bored-nav-button:hover {
+  transform: translateY(-2px);
+  border-color: #c5ebcb;
+  background: linear-gradient(135deg, #329d6e, #0b7560);
+  box-shadow: 0 8px 20px rgba(6, 28, 24, .42), 0 0 14px rgba(95, 226, 159, .15);
+}
+
+.bored-nav-button svg:first-child { color: #c3eb9f; }
+
+.bored-nav-button:focus-visible {
+  outline: 2px solid #b8ffdc;
+  outline-offset: 3px;
+}
+
 /* Main content */
 
 .main-content {

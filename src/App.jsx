@@ -25,6 +25,7 @@ import {
 } from "./utils/soundEffects";
 import defaultDestinations from "./data/destinations";
 import { loadDestinations } from "./firebase";
+import { AboutPage, BoredLanding } from "./StoryPages";
 import "./App.css";
 
 // The admin panel is not linked anywhere on the public page: it opens only at
@@ -137,7 +138,7 @@ function getSafeExternalUrl(value) {
   }
 }
 
-function App() {
+function MapExperience() {
   const wheelRef = useRef(null);
   const rotationRef = useRef(0);
   const spinTweenRef = useRef(null);
@@ -378,6 +379,10 @@ function App() {
             Who we following today, Spin it
           </div>
 
+          <a className="bored-nav-button" href="/bored" aria-label="Open the Welcome page">
+            <Sparkles size={15} /> Welcome <ArrowUpRight size={14} />
+          </a>
+
           <div className="map-mode-toggle" role="group" aria-label="Map appearance">
             <button
               type="button"
@@ -408,7 +413,7 @@ function App() {
           </div>
 
           <button
-            className="sound-button"
+            className="sound-button sound-button-preserved"
             onClick={toggleSound}
             aria-label={sound ? "Mute audio sound effects" : "Enable tactile sound effects"}
             aria-pressed={sound}
@@ -811,6 +816,33 @@ function App() {
       </div>
     </main>
   );
+}
+
+function App() {
+  const route = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+
+  useEffect(() => {
+    const isStoryRoute = route === "/bored" || route === "/about";
+    document.documentElement.classList.toggle("story-scroll-page", isStoryRoute);
+    document.body.classList.toggle("story-scroll-page", isStoryRoute);
+
+    if (route === "/bored") {
+      document.title = "Welcome | Flankhub Stories";
+    } else if (route === "/about") {
+      document.title = "About Flankhub";
+    } else {
+      document.title = "Flankhub | 100 Curated Global Destinations";
+    }
+
+    return () => {
+      document.documentElement.classList.remove("story-scroll-page");
+      document.body.classList.remove("story-scroll-page");
+    };
+  }, [route]);
+
+  if (route === "/bored") return <BoredLanding />;
+  if (route === "/about") return <AboutPage />;
+  return <MapExperience />;
 }
 
 export default App;
