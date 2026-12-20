@@ -11,6 +11,7 @@
   --line: rgba(29, 54, 45, 0.22);
   --line-strong: rgba(29, 54, 45, 0.38);
   position: relative;
+  isolation: isolate;
   min-height: 100vh;
   overflow-x: clip;
   overflow-y: visible;
@@ -61,6 +62,12 @@ body.story-scroll-page #root {
   height: auto;
   min-height: 100%;
   overflow: visible;
+}
+
+html.story-scroll-page,
+body.story-scroll-page {
+  background-color: #f3ead6;
+  overscroll-behavior-y: none;
 }
 
 /* Masthead / Header */
@@ -1238,6 +1245,15 @@ body.story-scroll-page #root {
 
 /* Mobile & Small Tablets */
 @media (max-width: 760px) {
+  /* A viewport-fixed image can lag behind momentum scrolling on mobile Safari
+     and Chrome. Let the parchment travel with the long page instead. */
+  .story-site::before {
+    position: absolute;
+    background-position: center top;
+    background-size: cover;
+    transition: none;
+  }
+
   .story-masthead {
     flex-direction: column;
     align-items: stretch;
