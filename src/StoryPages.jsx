@@ -192,9 +192,9 @@ export function WelcomeLanding({ onNavigate }) {
           />
         </div>
         <div className="hero-copy">
-          <p className="story-eyebrow">
+          {/* <p className="story-eyebrow">
             <span /> A FLANKHUB STORY COLLECTION
-          </p>
+          </p> */}
           <h1>
             <span>If you’re bored,</span>
             <span>it might be your <em>own fault.</em></span>
@@ -332,7 +332,8 @@ export function AboutPage({ onNavigate }) {
             alt="Illustrated human evolution and changing measures of wealth on aged parchment"
           />
           <figcaption>
-            <MapPinned size={14} /> It is not about how much you make.
+            <MapPinned size={14} />
+            <span>It is not about how much<br />you make.</span>
           </figcaption>
         </figure>
         <p className="story-eyebrow">
