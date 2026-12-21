@@ -379,22 +379,20 @@ body.story-scroll-page {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: min(100%, 540px);
+  width: min(100%, 700px);
   min-height: 0;
   margin: 0 auto;
-  animation: storyRise 0.85s 0.1s both;
 }
 
 .hero-art {
   position: relative;
   z-index: 1;
   display: block;
-  width: min(100%, 480px);
+  width: min(100%, 640px);
   height: auto;
   border-radius: 6px;
   filter: contrast(1.02) saturate(0.95);
   mix-blend-mode: multiply;
-  animation: gentleFloat 7s ease-in-out infinite;
 }
 
 .hero-map-orbit {
@@ -726,6 +724,7 @@ body.story-scroll-page {
 
 .section-heading .story-eyebrow {
   margin-bottom: 14px;
+  font-size: 16px;
 }
 
 .section-heading h2 {
@@ -918,24 +917,23 @@ body.story-scroll-page {
 
 .about-figure {
   position: relative;
-  width: min(100%, 980px);
+  width: min(100%, 1280px);
   margin: 0 auto clamp(26px, 3.4vw, 40px);
   padding: clamp(8px, 1vw, 14px);
   border: 1.5px solid var(--line);
   border-radius: 8px;
   background: linear-gradient(145deg, rgba(250, 244, 228, 0.88), rgba(225, 210, 179, 0.66));
   box-shadow: 0 18px 45px rgba(62, 48, 26, 0.1);
-  animation: storyRise 0.65s both;
 }
 
 .about-figure img {
   display: block;
   width: 100%;
-  max-height: clamp(230px, 34vw, 390px);
-  object-fit: contain;
+  height: auto;
+  max-height: none;
+  object-fit: initial;
   border-radius: 4px;
   mix-blend-mode: multiply;
-  animation: gentleFloat 8s ease-in-out infinite;
 }
 
 .about-figure figcaption {
@@ -1177,7 +1175,6 @@ body.story-scroll-page {
     margin-top: 18px;
   }
 
-  .about-figure img { max-height: 260px; }
 
   .about-route {
     margin-top: 34px;
@@ -1329,7 +1326,7 @@ body.story-scroll-page {
   }
 
   .hero-art {
-    width: min(92%, 400px);
+    width: min(94%, 540px);
   }
 
   .hero-map-orbit {
@@ -1481,9 +1478,6 @@ body.story-scroll-page {
     width: 100%;
   }
 
-  .about-figure img {
-    max-height: 250px;
-  }
 
   .about-route {
     flex-wrap: wrap;

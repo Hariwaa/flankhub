@@ -16,8 +16,10 @@ const stories = [
     period: "A close-knit immigrant community",
     excerpt:
       "Why did doctors find so little heart disease among Roseto's younger residents? Was it diet, ancestry, or the strength of the community around them?",
-    detail:
+    detailParagraphs: [
+      "“You know, I've been practicing medicine for seventeen years. I get patients from all over, and I rarely find anyone from Roseto under the age of sixty-five with a heart disease.”",
       "A team of experts, including Dr. Stewart Wolf, is trying to determine why the residents of a close-knit, Italian immigrant community in Roseto, Pennsylvania are so unique. What sets them apart? Is it their diet, their DNA, or perhaps the village where they came from? Why are they such outliers?",
+    ],
   },
   {
     number: "02",
@@ -26,8 +28,10 @@ const stories = [
     period: "The Depression and World War II",
     excerpt:
       "A boy discovers a way to think for himself, then finds the confidence to make an unlikely visit to the White House.",
-    detail:
-      "“Early on in my life I found a resource that made all the difference: I learned how to think. Some people think in words, some use numbers, and still others work with visual images. I do all of these, but I also think using models. A model is a simplified version of reality, like a street map that shows you how to travel from one part of a city to another. A trait that showed up at about this time was my tendency not to accept anything I was told until I had checked it for myself.” Why not have a fascinating peek into what life was like growing up during the Depression and World War II? The highlight of this boy’s high school years was when he was invited to the White House and greeted in the Oval Office by President Harry S. Truman. What was so remarkable about this experience is that it was all his doing. Early on, he had learned how to think for himself.",
+    detailParagraphs: [
+      "“Early on in my life I found a resource that made all the difference: I learned how to think. Some people think in words, some use numbers, and still others work with visual images. I do all of these, but I also think using models. A model is a simplified version of reality, like a street map that shows you how to travel from one part of a city to another. A trait that showed up at about this time was my tendency not to accept anything I was told until I had checked it for myself.”",
+      "Why not have a fascinating peek into what life was like growing up during the Depression and World War II? The highlight of this boy’s high school years was when he was invited to the White House and greeted in the Oval Office by President Harry S. Truman. What was so remarkable about this experience is that it was all his doing. Early on, he had learned how to think for himself.",
+    ],
   },
   {
     number: "03",
@@ -36,8 +40,10 @@ const stories = [
     period: "A mountain community in upheaval",
     excerpt:
       "Anthropologist Colin Turnbull records what happened to a people forced from the lands where they had lived.",
-    detail:
-      "“The food was uneatable because there was not any. The people were as unfriendly, uncharitable, inhospitable and generally mean as any people can be. For those positive qualities we value highly are no longer functional for the Ik, even more than in our own society. They could spell ruin… The land Cruiser carried me north to the waiting jackals.” The famed anthropologist Colin Turnbull documented the degradation and disintegration of the Ik. This was a mountain tribe that originally roamed the Kidepo region, a remote wilderness spanning northeastern Uganda and adjacent parts of South Sudan. Turnbull tells how they were ousted, forced to fend for themselves, and what led to their demise.",
+    detailParagraphs: [
+      "“The food was uneatable because there was not any. The people were as unfriendly, uncharitable, inhospitable and generally mean as any people can be. For those positive qualities we value highly are no longer functional for the Ik, even more than in our own society. They could spell ruin… The land Cruiser carried me north to the waiting jackals.”",
+      "The famed anthropologist Colin Turnbull documented the degradation and disintegration of the Ik. This was a mountain tribe that originally roamed the Kidepo region, a remote wilderness spanning northeastern Uganda and adjacent parts of South Sudan. Turnbull tells how they were ousted, forced to fend for themselves, and what led to their demise.",
+    ],
   },
   {
     number: "04",
@@ -46,8 +52,9 @@ const stories = [
     period: "June 1941",
     excerpt:
       "Vasiliy Krysov's graduation celebration ends with the news that war has begun. He will become a tank specialist.",
-    detail:
+    detailParagraphs: [
       "On June 22, 1941, one day after Vasiliy Krysov graduated high school, he went out with friends to celebrate: “Excited about graduating, we – cheerful, buoyant, and carefree – danced until dawn, strolled along the high banks of the Vyatka River, and no one wanted to leave. We all sensed that this moment would never happen again.” Indeed, at noon the following day, a Sunday, the sirens would go off, confirming what everyone dreaded. The war had begun in Russia, with Vasiliy becoming a tank specialist.",
+    ],
   },
   {
     number: "05",
@@ -56,8 +63,10 @@ const stories = [
     period: "A life along the migration route",
     excerpt:
       "A brief newspaper notice leaves most of Roberto's story untold. This account follows the difficult path that brought him there.",
-    detail:
-      "“Roberto’s murder doesn’t warrant much attention. This is not surprising in a place like Honduras, where homicide has become woven into the fabric of daily life. Still, a local newspaper in San Pedro Sula manages to give him three sentences, although it gets his first name wrong: José [sic] Roberto Paredes died Friday night at Mario Rivas Hospital. Family members reported that he had tried to travel mojado [illegally] to the United States but in Chiapas, Mexico, was stabbed during an assault and admitted to a hospital. After his discharge, he returned to Honduras and a few days later his condition worsened and he was brought to Rivas Hospital, where he died after several days.” Although the newspaper gets the basics of Roberto’s demise right, his story deserves to be more fully told. He was in Mexico illegally when he was assaulted and stabbed. After being discharged from a hospital, he returned to Honduras but later died of his wounds. At the time he was no longer a migrant heading north to the United States. He’d already given up on that fantasy. He was now living as a street urchin, barely scraping by as a guide to fellow Hondurans travelling along the Mexican train tracks, while making their way toward the American dream. What he was doing goes by many different names in English and Spanish: smuggler, coyote, pollero, pasador, etc.",
+    detailParagraphs: [
+      "“Roberto’s murder doesn’t warrant much attention. This is not surprising in a place like Honduras, where homicide has become woven into the fabric of daily life. Still, a local newspaper in San Pedro Sula manages to give him three sentences, although it gets his first name wrong: José [sic] Roberto Paredes died Friday night at Mario Rivas Hospital. Family members reported that he had tried to travel mojado [illegally] to the United States but in Chiapas, Mexico, was stabbed during an assault and admitted to a hospital. After his discharge, he returned to Honduras and a few days later his condition worsened and he was brought to Rivas Hospital, where he died after several days.”",
+      "Although the newspaper gets the basics of Roberto’s demise right, his story deserves to be more fully told. He was in Mexico illegally when he was assaulted and stabbed. After being discharged from a hospital, he returned to Honduras but later died of his wounds. At the time he was no longer a migrant heading north to the United States. He’d already given up on that fantasy. He was now living as a street urchin, barely scraping by as a guide to fellow Hondurans travelling along the Mexican train tracks, while making their way toward the American dream. What he was doing goes by many different names in English and Spanish: smuggler, coyote, pollero, pasador, etc.",
+    ],
   },
 ];
 
@@ -176,20 +185,11 @@ export function WelcomeLanding({ onNavigate }) {
       <PageMasthead active="welcome" onNavigate={onNavigate} />
       <section className="bored-hero">
         <div className="hero-art-wrap">
-          <span className="map-pin pin-one" aria-hidden="true">
-            <MapPinned size={18} />
-          </span>
-          <span className="map-pin pin-two" aria-hidden="true">
-            <MapPinned size={16} />
-          </span>
           <img
             className="hero-art"
             src="/bored-welcome.jpeg"
             alt="Illustration of a person holding a phone and a remote while sitting in an armchair"
           />
-          <span className="hero-art-caption">
-            A moment to look beyond the screen
-          </span>
         </div>
         <div className="hero-copy">
           <p className="story-eyebrow">
@@ -259,10 +259,10 @@ export function WelcomeLanding({ onNavigate }) {
       <section className="stories-section" id="stories">
         <div className="section-heading">
           <p className="story-eyebrow">A DIFFERENT WINDOW ON THE WORLD</p>
-          <h2>
+          {/* <h2>
             <span>Five lives.</span>{" "}
             <em>Five perspectives.</em>
-          </h2>
+          </h2> */}
         </div>
         <div className="story-text-list">
           {stories.map((story) => (
@@ -277,7 +277,9 @@ export function WelcomeLanding({ onNavigate }) {
                   <span><MapPinned size={14} /> {story.place}</span>
                 </div>
                 <h3>{story.title}</h3>
-                <p>{story.detail}</p>
+                {story.detailParagraphs.map((paragraph, index) => (
+                  <p key={`${story.number}-${index}`}>{paragraph}</p>
+                ))}
               </div>
             </article>
           ))}
@@ -287,7 +289,7 @@ export function WelcomeLanding({ onNavigate }) {
       <section className="landing-end">
         <div>
           <p className="story-eyebrow">KEEP EXPLORING</p>
-          <h2>Ready to find your place on the map?</h2>
+          <h2>Spin it to explore hundred fascinating data points.</h2>
           <p>
             Return to the globe and let a destination choose your next
             direction.
@@ -330,7 +332,7 @@ export function AboutPage({ onNavigate }) {
             alt="Illustrated human evolution and changing measures of wealth on aged parchment"
           />
           <figcaption>
-            <MapPinned size={14} /> A shared past, seen from many places
+            <MapPinned size={14} /> It is not about how much you make.
           </figcaption>
         </figure>
         <p className="story-eyebrow">
