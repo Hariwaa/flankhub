@@ -338,11 +338,11 @@ export function AboutPage({ onNavigate }) {
         <p className="story-eyebrow">
           <span /> ABOUT FLANKHUB
         </p>
-        <h1>
+        {/* <h1>
           A world of lives,
           <br />
           <em>connected through time.</em>
-        </h1>
+        </h1> */}
         <div className="about-layout">
           <div className="about-copy">
             <p className="about-lede">
