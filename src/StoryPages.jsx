@@ -332,8 +332,7 @@ export function AboutPage({ onNavigate }) {
             alt="Illustrated human evolution and changing measures of wealth on aged parchment"
           />
           <figcaption>
-            <MapPinned size={14} />
-            <span>It is not about how much<br />you make.</span>
+            <MapPinned size={14} /> It is not about how much you make.
           </figcaption>
         </figure>
         <p className="story-eyebrow">
