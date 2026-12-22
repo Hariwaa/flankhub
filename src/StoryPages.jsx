@@ -11,7 +11,7 @@ import "./StoryPages.css";
 const stories = [
   {
     number: "01",
-    title: "The Roseto effect",
+    title: "The Outliers",
     place: "Roseto, Pennsylvania",
     period: "A close-knit immigrant community",
     excerpt:
@@ -23,7 +23,7 @@ const stories = [
   },
   {
     number: "02",
-    title: "Learning to think in models",
+    title: "Learning to Think",
     place: "United States",
     period: "The Depression and World War II",
     excerpt:
@@ -35,7 +35,7 @@ const stories = [
   },
   {
     number: "03",
-    title: "The Ik in the Kidepo region",
+    title: "The Ik",
     place: "Uganda and South Sudan",
     period: "A mountain community in upheaval",
     excerpt:
@@ -258,7 +258,7 @@ export function WelcomeLanding({ onNavigate }) {
 
       <section className="stories-section" id="stories">
         <div className="section-heading">
-          <p className="story-eyebrow">A DIFFERENT WINDOW ON THE WORLD</p>
+          <p className="story-eyebrow">A DIFFERENT WINDOW to THE WORLD</p>
           {/* <h2>
             <span>Five lives.</span>{" "}
             <em>Five perspectives.</em>
