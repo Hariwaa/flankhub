@@ -258,7 +258,7 @@ export function WelcomeLanding({ onNavigate }) {
 
       <section className="stories-section" id="stories">
         <div className="section-heading">
-          <p className="story-eyebrow">A DIFFERENT WINDOW to THE WORLD</p>
+          <p className="story-eyebrow">A DIFFERENT WINDOW TO THE WORLD</p>
           {/* <h2>
             <span>Five lives.</span>{" "}
             <em>Five perspectives.</em>
