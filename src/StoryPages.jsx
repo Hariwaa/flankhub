@@ -228,7 +228,7 @@ export function WelcomeLanding({ onNavigate }) {
               experiences might be like?
             </p>
             <p>
-              The ability to explore how a random individual living decades or
+              The ability to explore a random individual living decades or
               even centuries ago, in their own socio-economic environment, is
               actually possible. If our station in life is truly random, then
               you might have been one of the fascinating individuals described

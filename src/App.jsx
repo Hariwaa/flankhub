@@ -723,7 +723,7 @@ function MapExperience({ onNavigate }) {
                     target="_blank"
                     rel="noopener noreferrer sponsored"
                   >
-                    <span>EXPLORE</span>
+                    <span>READ MORE</span>
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                 )}
@@ -743,7 +743,7 @@ function MapExperience({ onNavigate }) {
                               rel="noopener noreferrer sponsored"
                               className="guide-affiliate-link"
                             >
-                              <span>EXPLORE</span>
+                              <span>READ MORE</span>
                               <ArrowUpRight size={12} />
                             </a>
                           )}

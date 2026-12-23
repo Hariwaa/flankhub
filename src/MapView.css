@@ -434,6 +434,15 @@
   margin: 0 0 14px;
 }
 
+.greenland-popup-body h2 {
+  margin: 0 0 14px;
+  color: #f4eee3;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
 .greenland-popup-body p:last-child {
   margin-bottom: 0;
 }

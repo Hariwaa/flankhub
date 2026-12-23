@@ -166,10 +166,13 @@ function createGreenlandMarker(map) {
       <button type="button" class="greenland-popup-close" aria-label="Close popup">&times;</button>
     </div>
     <div class="greenland-popup-body">
-      <p>Imagine being in a spaceship visiting earth for the first time, searching for the most advanced city on the planet. The only relevant question to ask would be when and where?</p>
-      <p>In 1850 that would have been London. The Soviets sending man into space in 1950s would put them at height of &ldquo;civilization&rdquo;. In 2000 New York would be the place to be. In 2030 Shenzhen would have advantages over other cities. In 1030, it would be the city of light where algebra was invented, Baghdad. Prior to that, the Romans and countless other civilizations would have had their turn. Yet, we seem to only focus on an era that puts our modern tribe in a better light as thought we are weaponizing Sun Tsue&rsquo;s famous axiom: Take your enemy where you can defeat them. Yes, advanced cities and civilizations come and go, however our tribal affiliations and infatuations with them linger on compromising our ability to see human experience objectively and holistically.</p>
-      <p class="greenland-popup-question">What is the antidote to this modern tribal bias?</p>
-      <p class="greenland-popup-answer">Observing things the way they are. When you disembark from your ship be the gray man and remember you are only here to observe.</p>
+      <h2>Living in a Different Century</h2>
+      <p>Imagine yourself travelling through the solar system in a spaceship and landing on Earth for the first time. You’d want to find the most advanced city on the planet, but when and where would this have been?</p>
+      <p>Well, it might have been London in 1850, at the time the largest city in the world. In the 1950s the Soviets sent a man into space, so perhaps Moscow was the most advanced place on Earth, at the height of “civilization” so to speak. In the year 2000 New York City might have been at the top of your list with all its Y2K events. In 2030 Shenzhen will likely have many advancements over other cities. But, back in 1030, you would have likely wanted to land in Baghdad, the “city of light” where algebra was invented.</p>
+      <p>In centuries prior, the Romans and countless other civilizations would have prevailed. Yet today our focus seems to be on eras that show our modern tribe in the best possible light, as though we are weaponizing Sun Tsue’s famous axiom: “Take your enemy where you can defeat them.”</p>
+      <p>Yes, what are considered the most advanced cities and civilizations are forever changing, but our tribal affiliations and affections linger on, which affects our ability to objectively see human experience holistically.</p>
+      <p class="greenland-popup-question">How can we combat today’s tribal biases?</p>
+      <p class="greenland-popup-answer">By seeing things realistically, the way they really are. When you emerge from your spaceship, be like the gray men, remembering that you are only here as an observer.</p>
     </div>
   `;
   document.body.appendChild(popup);
