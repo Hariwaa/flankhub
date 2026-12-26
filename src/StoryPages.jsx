@@ -53,7 +53,7 @@ const stories = [
     excerpt:
       "Vasiliy Krysov's graduation celebration ends with the news that war has begun. He will become a tank specialist.",
     detailParagraphs: [
-      "On June 22, 1941, one day after Vasiliy Krysov graduated high school, he went out with friends to celebrate: “Excited about graduating, we – cheerful, buoyant, and carefree – danced until dawn, strolled along the high banks of the Vyatka River, and no one wanted to leave. We all sensed that this moment would never happen again.” Indeed, at noon the following day, a Sunday, the sirens would go off, confirming what everyone dreaded. The war had begun in Russia, with Vasiliy becoming a tank specialist.",
+      "On June 22, 1941, one day after Vasiliy Krysov graduated high school, he went out with friends to celebrate: “Excited about graduating, we – cheerful, buoyant, and carefree – danced until dawn, strolled along the high banks of the Vyatka River, and no one wanted to leave. We all sensed that this moment would never happen again.” Indeed, at noon the following day, a Sunday, the sirens would go off, confirming what everyone dreaded. The war had begun, with Vasiliy becoming a tank specialist.",
     ],
   },
   {
