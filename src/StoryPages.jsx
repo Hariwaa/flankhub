@@ -112,7 +112,7 @@ function PageMasthead({ active, onNavigate }) {
             Flank<span>hub</span>
           </span>
           <span className="story-brand-tagline">
-            100 CURATED GLOBAL DESTINATIONS
+            100 RANDOM PLACE GENERATOR
           </span>
         </span>
       </NavLink>
@@ -127,7 +127,7 @@ function PageMasthead({ active, onNavigate }) {
         </NavLink>
         <NavLink
           className={active === "about" ? "active" : ""}
-          href="/about"
+          href="/bored"
           onNavigate={onNavigate}
           aria-current={active === "about" ? "page" : undefined}
         >
@@ -308,7 +308,7 @@ export function WelcomeLanding({ onNavigate }) {
           FLANKHUB
         </NavLink>
         <span>Stories connect us across time and place.</span>
-        <NavLink href="/about" onNavigate={onNavigate}>
+        <NavLink href="/bored" onNavigate={onNavigate}>
           About us <ArrowRight size={13} />
         </NavLink>
       </footer>

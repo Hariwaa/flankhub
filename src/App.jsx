@@ -369,7 +369,7 @@ function MapExperience({ onNavigate }) {
             <h1>
               Flank<span>hub</span>
             </h1>
-            <p>100 CURATED GLOBAL DESTINATIONS</p>
+            <p>100 RANDOM PLACE GENERATOR</p>
           </div>
         </div>
 
@@ -723,7 +723,7 @@ function MapExperience({ onNavigate }) {
                     target="_blank"
                     rel="noopener noreferrer sponsored"
                   >
-                    <span>READ MORE</span>
+                    <span>Amazon</span>
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                 )}
@@ -743,7 +743,7 @@ function MapExperience({ onNavigate }) {
                               rel="noopener noreferrer sponsored"
                               className="guide-affiliate-link"
                             >
-                              <span>READ MORE</span>
+                              <span>Amazon</span>
                               <ArrowUpRight size={12} />
                             </a>
                           )}
@@ -844,7 +844,7 @@ function getNormalizedRoute() {
 function App() {
   const [route, setRoute] = useState(() => {
     const current = getNormalizedRoute();
-    return current === "/bored" ? "/welcome" : current;
+    return current === "/about" ? "/bored" : current;
   });
 
   const navigateTo = (targetPath) => {
@@ -859,16 +859,16 @@ function App() {
   useEffect(() => {
     const handlePopState = () => {
       const current = getNormalizedRoute();
-      if (current === "/bored") {
-        window.history.replaceState({}, "", "/welcome");
-        setRoute("/welcome");
+      if (current === "/about") {
+        window.history.replaceState({}, "", "/bored");
+        setRoute("/bored");
         return;
       }
       setRoute(current);
     };
 
-    if (getNormalizedRoute() === "/bored") {
-      window.history.replaceState({}, "", "/welcome");
+    if (getNormalizedRoute() === "/about") {
+      window.history.replaceState({}, "", "/bored");
     }
 
     window.addEventListener("popstate", handlePopState);
@@ -876,16 +876,16 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const isStoryRoute = route === "/welcome" || route === "/about";
+    const isStoryRoute = route === "/welcome" || route === "/bored";
     document.documentElement.classList.toggle("story-scroll-page", isStoryRoute);
     document.body.classList.toggle("story-scroll-page", isStoryRoute);
 
     if (route === "/welcome") {
       document.title = "Welcome | Flankhub Stories";
-    } else if (route === "/about") {
+    } else if (route === "/bored") {
       document.title = "About Flankhub";
     } else {
-      document.title = "Flankhub | 100 Curated Global Destinations";
+      document.title = "Flankhub | 100 Random Place Generator";
     }
 
     return () => {
@@ -895,7 +895,7 @@ function App() {
   }, [route]);
 
   if (route === "/welcome") return <WelcomeLanding onNavigate={navigateTo} />;
-  if (route === "/about") return <AboutPage onNavigate={navigateTo} />;
+  if (route === "/bored" || route === "/about") return <AboutPage onNavigate={navigateTo} />;
   return <MapExperience onNavigate={navigateTo} />;
 }
 
