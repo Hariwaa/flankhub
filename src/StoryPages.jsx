@@ -213,8 +213,8 @@ export function WelcomeLanding({ onNavigate }) {
               even the future?
             </p>
             <p>
-              Why do we remain so attached to our own locality, time zone, and
-              our particular station in life, the socio-economic system we were
+              Why do we remain so attached to our own locality, time zone,
+              our particular station in life, and the socio-economic system we were
               born into? Can people who live at opposite ends of the world, or
               even those who lived decades or centuries ago enrich us? Can they
               expand our horizons with stories about their struggles,
